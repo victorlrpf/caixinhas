@@ -8,6 +8,10 @@ if (!url || !anonKey) {
   console.error('Faltam VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY. Veja o .env.example.')
 }
 
-export const supabase = createClient<Database>(url ?? 'http://localhost', anonKey ?? 'public-anon-key', {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
-})
+export const supabase = createClient<Database>(
+  url ?? 'http://localhost',
+  anonKey ?? 'public-anon-key',
+  {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+  },
+)

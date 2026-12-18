@@ -42,12 +42,17 @@ supabase/
 
 ## Publicação
 
-- Vercel: projeto `caixinhas`, ligado a este repositório. Cada push na `main` publica em produção.
+- Vercel: projeto `caixinhas`, ligado a este repositório, no ar em https://caixinhas-azure.vercel.app.
+  Cada push na `main` publica em produção.
 - Variáveis de ambiente na Vercel: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (chave pública).
   A service role key do Supabase nunca vai para a Vercel nem para o navegador.
 - Supabase Auth, em Authentication > URL Configuration:
-  - Site URL: `https://caixinhas.vercel.app`
-  - Redirect URLs: `https://caixinhas.vercel.app/**` e `http://localhost:5173/**`
+  - Site URL: `https://caixinhas-azure.vercel.app`
+  - Redirect URLs: `https://caixinhas-azure.vercel.app/**` e `http://localhost:5173/**`
 
 Sem essas URLs, os links de confirmação de cadastro e de nova senha que chegam por e-mail
 apontam para `localhost`.
+
+O envio de e-mail padrão do Supabase só entrega para membros da organização e tem limite por hora.
+Para outras pessoas conseguirem se cadastrar, desligue "Confirm email" em Authentication > Providers > Email
+ou configure um SMTP próprio em Authentication > Emails.

@@ -122,7 +122,9 @@ export const colorClasses: Record<GroupColor, ColorSet> = {
 }
 
 export function colorOf(color: string | null | undefined): ColorSet {
-  return color && color in colorClasses ? colorClasses[color as GroupColor] : colorClasses.emerald
+  return color && Object.hasOwn(colorClasses, color)
+    ? colorClasses[color as GroupColor]
+    : colorClasses.emerald
 }
 
 export const GROUP_ICONS = {
@@ -144,5 +146,5 @@ export type GroupIconKey = keyof typeof GROUP_ICONS
 export const GROUP_ICON_KEYS = Object.keys(GROUP_ICONS) as GroupIconKey[]
 
 export function iconOf(key: string | null | undefined): LucideIcon {
-  return key && key in GROUP_ICONS ? GROUP_ICONS[key as GroupIconKey].icon : PiggyBank
+  return key && Object.hasOwn(GROUP_ICONS, key) ? GROUP_ICONS[key as GroupIconKey].icon : PiggyBank
 }

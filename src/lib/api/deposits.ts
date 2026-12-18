@@ -1,5 +1,6 @@
 import { supabase } from '../supabase'
 import type { Tables } from '../database.types'
+import { monthRange } from '../format'
 
 export type Deposit = Tables<'deposits'>
 export type DepositWithAuthor = Deposit & {
@@ -27,9 +28,7 @@ export async function listDeposits(groupId: string, filters: DepositFilters = {}
   if (filters.userId) q = q.eq('user_id', filters.userId)
   if (filters.institution) q = q.eq('institution', filters.institution)
   if (filters.month) {
-    const [y, m] = filters.month.split('-').map(Number)
-    const start = `${filters.month}-01`
-    const next = m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, '0')}-01`
+    const [start, next] = monthRange(filters.month)
     q = q.gte('deposited_on', start).lt('deposited_on', next)
   }
   if (limit) q = q.limit(limit)

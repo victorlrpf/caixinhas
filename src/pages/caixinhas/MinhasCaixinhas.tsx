@@ -4,6 +4,7 @@ import { GroupCard } from '@/components/GroupCard'
 import { EmptyState, ErrorBox, LinkButton, Skeleton } from '@/components/ui'
 import { useMyGroups } from '@/hooks/useGroups'
 import { useProfile } from '@/hooks/useProfile'
+import { sumActiveGroups } from '@/lib/balance'
 import { formatCents } from '@/lib/format'
 
 export default function MinhasCaixinhas() {
@@ -36,8 +37,7 @@ export default function MinhasCaixinhas() {
   const all = groups.data!
   const active = all.filter((g) => !g.archived_at)
   const archived = all.filter((g) => g.archived_at)
-  const saved = active.reduce((s, g) => s + (g.progress?.total_cents ?? 0), 0)
-  const goal = active.reduce((s, g) => s + g.goal_cents, 0)
+  const { saved, goal } = sumActiveGroups(all)
 
   if (all.length === 0) {
     return (

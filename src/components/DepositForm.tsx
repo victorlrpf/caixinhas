@@ -1,27 +1,10 @@
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
 import { Info } from 'lucide-react'
 import { Button, ErrorBox, Field, Input, Notice, TextArea } from './ui'
 import { COMMON_INSTITUTIONS, type DepositInput } from '@/lib/api/deposits'
 import { maskBRL, parseBRLToCents, todayInBrasilia } from '@/lib/format'
-
-const schema = z.object({
-  amount: z
-    .string()
-    .refine((v) => (parseBRLToCents(v) ?? 0) > 0, 'Digite um valor a partir de R$ 0,01.'),
-  institution: z
-    .string()
-    .trim()
-    .min(1, 'Diga onde o dinheiro foi guardado.')
-    .max(60, 'Até 60 caracteres.'),
-  deposited_on: z
-    .string()
-    .min(1, 'Escolha o dia.')
-    .refine((v) => v <= todayInBrasilia(), 'O dia não pode ser depois de hoje.'),
-  note: z.string().max(280, 'Até 280 caracteres.'),
-})
-type Form = z.infer<typeof schema>
+import { depositSchema, type DepositFormValues } from '@/lib/schemas'
 
 export function DepositForm({
   initial,
@@ -34,15 +17,16 @@ export function DepositForm({
   onSubmit: (input: DepositInput) => Promise<unknown>
   error?: unknown
 }) {
-  const { register, handleSubmit, control, setValue, watch, formState } = useForm<Form>({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      amount: initial?.amount_cents ? maskBRL(String(initial.amount_cents)) : '',
-      institution: initial?.institution ?? '',
-      deposited_on: initial?.deposited_on ?? todayInBrasilia(),
-      note: initial?.note ?? '',
-    },
-  })
+  const { register, handleSubmit, control, setValue, watch, formState } =
+    useForm<DepositFormValues>({
+      resolver: zodResolver(depositSchema),
+      defaultValues: {
+        amount: initial?.amount_cents ? maskBRL(String(initial.amount_cents)) : '',
+        institution: initial?.institution ?? '',
+        deposited_on: initial?.deposited_on ?? todayInBrasilia(),
+        note: initial?.note ?? '',
+      },
+    })
   const institution = watch('institution')
 
   return (

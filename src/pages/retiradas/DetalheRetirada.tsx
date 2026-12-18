@@ -8,6 +8,7 @@ import { useGroup } from '@/hooks/useGroups'
 import { useMyBalance } from '@/hooks/useMyBalance'
 import { useDeleteWithdrawal, useUpdateWithdrawal, useWithdrawal } from '@/hooks/useWithdrawals'
 import { formatCents, formatDay } from '@/lib/format'
+import { limitWhenEditingWithdrawal } from '@/lib/balance'
 
 export default function DetalheRetirada() {
   const { id, retiradaId } = useParams()
@@ -38,7 +39,7 @@ export default function DetalheRetirada() {
           <WithdrawalForm
             initial={w}
             // ao editar, o valor atual desta retirada volta a ficar disponível
-            availableCents={balance === null ? null : balance + w.amount_cents}
+            availableCents={limitWhenEditingWithdrawal(balance, w.amount_cents)}
             submitLabel="Salvar alterações"
             error={update.error}
             onSubmit={async (input) => {

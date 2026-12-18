@@ -17,7 +17,7 @@ import { useWithdrawals } from '@/hooks/useWithdrawals'
 import { useMovements } from '@/hooks/useMovements'
 import { useMemberTotals } from '@/hooks/useGroups'
 import { formatCents, formatMonth } from '@/lib/format'
-import { signedCents, type Movement, type MovementKind } from '@/lib/movements'
+import { groupByMonth, summarizeMovements, type MovementKind } from '@/lib/movements'
 
 export default function Historico() {
   const { id } = useParams()
@@ -44,20 +44,10 @@ export default function Historico() {
     [allDeposits.data, allWithdrawals.data],
   )
 
-  const groups = useMemo(() => {
-    const map = new Map<string, Movement[]>()
-    for (const d of movements.data ?? []) {
-      const key = d.day.slice(0, 7)
-      map.set(key, [...(map.get(key) ?? []), d])
-    }
-    return Array.from(map.entries())
-  }, [movements.data])
+  const groups = useMemo(() => groupByMonth(movements.data ?? []), [movements.data])
 
   const list = movements.data ?? []
-  const deposited = list.filter((m) => m.kind === 'deposit').reduce((s, m) => s + m.amount_cents, 0)
-  const withdrawn = list
-    .filter((m) => m.kind === 'withdrawal')
-    .reduce((s, m) => s + m.amount_cents, 0)
+  const { deposited, withdrawn } = summarizeMovements(list)
 
   function setFilter(key: string, value: string) {
     const next = new URLSearchParams(params)
@@ -179,7 +169,7 @@ export default function Historico() {
               {formatMonth(`${month}-01`)}
             </h2>
             <span className="text-sm text-zinc-600">
-              {formatCents(items.reduce((s, d) => s + signedCents(d), 0))}
+              {formatCents(summarizeMovements(items).net)}
             </span>
           </div>
           <div className="divide-y divide-zinc-100">

@@ -64,3 +64,26 @@ export function movementPath(groupId: string, m: Pick<Movement, 'kind' | 'id'>):
     ? `/caixinhas/${groupId}/depositos/${m.id}`
     : `/caixinhas/${groupId}/retiradas/${m.id}`
 }
+
+/** Quanto entrou, quanto saiu e o saldo de uma lista de movimentos */
+export function summarizeMovements(list: Movement[]) {
+  let deposited = 0
+  let withdrawn = 0
+  for (const m of list) {
+    if (m.kind === 'deposit') deposited += m.amount_cents
+    else withdrawn += m.amount_cents
+  }
+  return { deposited, withdrawn, net: deposited - withdrawn }
+}
+
+/** Agrupa por mês ("yyyy-mm"), mantendo a ordem em que os movimentos chegam */
+export function groupByMonth(list: Movement[]): [string, Movement[]][] {
+  const map = new Map<string, Movement[]>()
+  for (const m of list) {
+    const key = m.day.slice(0, 7)
+    const bucket = map.get(key)
+    if (bucket) bucket.push(m)
+    else map.set(key, [m])
+  }
+  return Array.from(map.entries())
+}

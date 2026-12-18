@@ -1,5 +1,6 @@
 import { supabase } from '../supabase'
 import type { Tables } from '../database.types'
+import { monthRange } from '../format'
 
 export type Withdrawal = Tables<'withdrawals'>
 export type WithdrawalWithAuthor = Withdrawal & {
@@ -31,9 +32,7 @@ export async function listWithdrawals(
   if (filters.userId) q = q.eq('user_id', filters.userId)
   if (filters.institution) q = q.eq('institution', filters.institution)
   if (filters.month) {
-    const [y, m] = filters.month.split('-').map(Number)
-    const start = `${filters.month}-01`
-    const next = m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, '0')}-01`
+    const [start, next] = monthRange(filters.month)
     q = q.gte('withdrawn_on', start).lt('withdrawn_on', next)
   }
   if (limit) q = q.limit(limit)

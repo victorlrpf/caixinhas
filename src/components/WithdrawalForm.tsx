@@ -1,34 +1,11 @@
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
 import { Info, Wallet } from 'lucide-react'
 import { Button, ErrorBox, Field, Input, Notice, TextArea } from './ui'
 import { COMMON_INSTITUTIONS } from '@/lib/api/deposits'
 import type { WithdrawalInput } from '@/lib/api/withdrawals'
 import { formatCents, maskBRL, parseBRLToCents, todayInBrasilia } from '@/lib/format'
-
-function makeSchema(availableCents: number | null) {
-  return z.object({
-    amount: z
-      .string()
-      .refine((v) => (parseBRLToCents(v) ?? 0) > 0, 'Digite um valor a partir de R$ 0,01.')
-      .refine(
-        (v) => availableCents === null || (parseBRLToCents(v) ?? 0) <= availableCents,
-        `Você só pode tirar até ${formatCents(availableCents ?? 0)}, que é o seu saldo aqui.`,
-      ),
-    institution: z
-      .string()
-      .trim()
-      .min(1, 'Diga de onde o dinheiro saiu.')
-      .max(60, 'Até 60 caracteres.'),
-    withdrawn_on: z
-      .string()
-      .min(1, 'Escolha o dia.')
-      .refine((v) => v <= todayInBrasilia(), 'O dia não pode ser depois de hoje.'),
-    reason: z.string().max(280, 'Até 280 caracteres.'),
-  })
-}
-type Form = z.infer<ReturnType<typeof makeSchema>>
+import { makeWithdrawalSchema, type WithdrawalFormValues } from '@/lib/schemas'
 
 export function WithdrawalForm({
   initial,
@@ -44,15 +21,16 @@ export function WithdrawalForm({
   onSubmit: (input: WithdrawalInput) => Promise<unknown>
   error?: unknown
 }) {
-  const { register, handleSubmit, control, setValue, watch, formState } = useForm<Form>({
-    resolver: zodResolver(makeSchema(availableCents)),
-    defaultValues: {
-      amount: initial?.amount_cents ? maskBRL(String(initial.amount_cents)) : '',
-      institution: initial?.institution ?? '',
-      withdrawn_on: initial?.withdrawn_on ?? todayInBrasilia(),
-      reason: initial?.reason ?? '',
-    },
-  })
+  const { register, handleSubmit, control, setValue, watch, formState } =
+    useForm<WithdrawalFormValues>({
+      resolver: zodResolver(makeWithdrawalSchema(availableCents)),
+      defaultValues: {
+        amount: initial?.amount_cents ? maskBRL(String(initial.amount_cents)) : '',
+        institution: initial?.institution ?? '',
+        withdrawn_on: initial?.withdrawn_on ?? todayInBrasilia(),
+        reason: initial?.reason ?? '',
+      },
+    })
   const institution = watch('institution')
   const nothingToWithdraw = availableCents !== null && availableCents <= 0
 

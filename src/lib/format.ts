@@ -8,17 +8,21 @@ export function formatCents(cents: number | null | undefined): string {
   return brl.format((cents ?? 0) / 100)
 }
 
+/** Quantos dígitos o campo de valor aceita: 13 dígitos = até R$ 99.999.999.999,99 */
+export const MAX_AMOUNT_DIGITS = 13
+
 /** Converte "1.234,56" ou "R$ 1.234,56" em centavos. Devolve null se inválido. */
 export function parseBRLToCents(input: string): number | null {
   const digits = input.replace(/\D/g, '')
   if (!digits) return null
   const cents = Number.parseInt(digits, 10)
-  return Number.isFinite(cents) ? cents : null
+  // acima disso o JavaScript arredonda o número e o valor salvo sairia diferente do digitado
+  return Number.isSafeInteger(cents) ? cents : null
 }
 
-/** Máscara de digitação: "123456" -> "1.234,56" */
+/** Máscara de digitação: "123456" -> "1.234,56". Dígitos além do limite são ignorados. */
 export function maskBRL(input: string): string {
-  const cents = parseBRLToCents(input)
+  const cents = parseBRLToCents(input.replace(/\D/g, '').slice(0, MAX_AMOUNT_DIGITS))
   if (cents === null) return ''
   return (cents / 100).toLocaleString('pt-BR', {
     minimumFractionDigits: 2,

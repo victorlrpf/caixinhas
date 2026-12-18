@@ -39,3 +39,15 @@ src/
 supabase/
   migrations/   SQL versionado
 ```
+
+## Publicação
+
+- Vercel: projeto `caixinhas`, ligado a este repositório. Cada push na `main` publica em produção.
+- Variáveis de ambiente na Vercel: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (chave pública).
+  A service role key do Supabase nunca vai para a Vercel nem para o navegador.
+- Supabase Auth, em Authentication > URL Configuration:
+  - Site URL: `https://caixinhas.vercel.app`
+  - Redirect URLs: `https://caixinhas.vercel.app/**` e `http://localhost:5173/**`
+
+Sem essas URLs, os links de confirmação de cadastro e de nova senha que chegam por e-mail
+apontam para `localhost`.

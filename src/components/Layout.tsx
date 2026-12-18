@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { KeyRound, LayoutGrid, UserRound, type LucideIcon } from 'lucide-react'
+import { InstallBanner } from './InstallBanner'
 import { Logo } from './ui'
 
 type Item = { to: string; label: string; icon: LucideIcon; match?: (path: string) => boolean }
@@ -22,7 +23,7 @@ export function Layout() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-zinc-200/70 bg-zinc-50/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 border-b border-zinc-200/70 bg-zinc-50/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
           <Link to="/" aria-label="Início">
             <Logo />
@@ -46,7 +47,8 @@ export function Layout() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 pt-6 pb-28 md:pb-12">
+      <main className="mx-auto max-w-3xl px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-12">
+        {pathname !== '/perfil' && <InstallBanner className="mb-5" />}
         <Outlet />
       </main>
 

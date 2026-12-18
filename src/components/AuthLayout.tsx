@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { PiggyBank } from 'lucide-react'
+import { InstallBanner } from './InstallBanner'
 
 export function AuthLayout({
   title,
@@ -11,7 +12,7 @@ export function AuthLayout({
   children: ReactNode
 }) {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10">
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 pt-[calc(2.5rem+env(safe-area-inset-top))] pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-br from-emerald-200/60 via-teal-100/40 to-transparent blur-3xl"
@@ -27,6 +28,7 @@ export function AuthLayout({
         <div className="rounded-2xl border border-zinc-200/80 bg-white/90 p-6 shadow-float backdrop-blur">
           {children}
         </div>
+        <InstallBanner className="mt-4" />
         <p className="mt-6 text-center text-xs text-zinc-400">
           Caixinha · guarde dinheiro em grupo
         </p>

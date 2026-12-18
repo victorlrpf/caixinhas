@@ -14,6 +14,10 @@
   }
   body {
     @apply bg-zinc-50 text-zinc-900 antialiased;
+    /* no app instalado, deixa as bordas arredondadas e o entalhe do iPhone livres */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    overscroll-behavior-y: none;
     font-feature-settings: 'cv11', 'ss01';
   }
   html,

@@ -14,6 +14,7 @@ import {
   PageHeader,
   SectionTitle,
 } from '@/components/ui'
+import { InstallBanner } from '@/components/InstallBanner'
 import { useAuth } from '@/hooks/useAuth'
 import { useProfile, useUpdateProfile } from '@/hooks/useProfile'
 import { signOut, updatePassword } from '@/lib/api/auth'
@@ -154,6 +155,8 @@ export default function Perfil() {
           </Button>
         </form>
       </Card>
+
+      <InstallBanner variant="card" />
 
       <Button variant="danger" full icon={LogOut} onClick={() => signOut()}>
         Sair da conta

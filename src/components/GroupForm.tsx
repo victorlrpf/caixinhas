@@ -68,7 +68,7 @@ export function GroupForm({
           name="goal"
           render={({ field }) => (
             <div className="relative">
-              <span className="pointer-events-none absolute top-1/2 left-3.5 -tranzinc-y-1/2 text-sm font-medium text-zinc-400">
+              <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm font-medium text-zinc-400">
                 R$
               </span>
               <Input

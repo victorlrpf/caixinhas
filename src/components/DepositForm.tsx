@@ -64,7 +64,7 @@ export function DepositForm({
           name="amount"
           render={({ field }) => (
             <div className="relative">
-              <span className="pointer-events-none absolute top-1/2 left-4 -tranzinc-y-1/2 text-lg font-medium text-zinc-400">
+              <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-lg font-medium text-zinc-400">
                 R$
               </span>
               <Input

@@ -85,7 +85,7 @@ export type Database = {
           color: string
           created_at: string
           description: string | null
-          emoji: string
+          icon: string
           goal_cents: number
           id: string
           name: string
@@ -98,7 +98,7 @@ export type Database = {
           color?: string
           created_at?: string
           description?: string | null
-          emoji?: string
+          icon?: string
           goal_cents: number
           id?: string
           name: string
@@ -111,7 +111,7 @@ export type Database = {
           color?: string
           created_at?: string
           description?: string | null
-          emoji?: string
+          icon?: string
           goal_cents?: number
           id?: string
           name?: string
@@ -251,7 +251,7 @@ export type Database = {
         Returns: {
           already_member: boolean
           color: string
-          emoji: string
+          icon: string
           group_id: string
           group_name: string
           members_count: number

@@ -1,6 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Avatar, Button, Card, ErrorBox, Loading, PageHeader, buttonClass } from '@/components/ui'
+import {
+  Check,
+  Copy,
+  Crown,
+  Link2,
+  LogOut,
+  MessageCircle,
+  RefreshCw,
+  Sparkles,
+  UserMinus,
+  X,
+} from 'lucide-react'
+import {
+  Avatar,
+  Button,
+  Card,
+  ErrorBox,
+  Loading,
+  Notice,
+  PageHeader,
+  SectionTitle,
+  buttonClass,
+} from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 import { useGroup, useMemberTotals } from '@/hooks/useGroups'
 import {
@@ -59,32 +81,42 @@ export default function Membros() {
       <PageHeader title="Membros e convites" back={`/caixinhas/${id}`} />
 
       {isNew && (
-        <div className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">
+        <Notice tone="success" icon={Sparkles}>
           Caixinha criada! Agora chame o grupo pelo link ou pelo código abaixo.
-        </div>
+        </Notice>
       )}
 
       {isOwner && !archived && (
         <Card className="space-y-3">
-          <h2 className="font-semibold">Convite</h2>
+          <SectionTitle title="Convite" />
           {invite.isLoading || create.isPending ? (
             <Loading label="Gerando convite..." />
           ) : code ? (
             <>
-              <div className="rounded-xl bg-slate-100 p-3 text-center">
-                <p className="text-xs text-slate-500">Código</p>
-                <p className="font-mono text-2xl font-bold tracking-[0.3em]">{code}</p>
+              <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 p-5 text-center">
+                <p className="text-xs font-medium tracking-wide text-zinc-500 uppercase">
+                  Código do convite
+                </p>
+                <p className="mt-1 font-mono text-3xl font-semibold tracking-[0.25em]">{code}</p>
                 {invite.data?.expires_at && (
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-zinc-500">
                     Vale até {formatDay(invite.data.expires_at.slice(0, 10))}
                   </p>
                 )}
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <Button variant="secondary" onClick={() => copy(inviteUrl(code), 'link')}>
+                <Button
+                  variant="secondary"
+                  icon={copied === 'link' ? Check : Link2}
+                  onClick={() => copy(inviteUrl(code), 'link')}
+                >
                   {copied === 'link' ? 'Link copiado!' : 'Copiar link'}
                 </Button>
-                <Button variant="secondary" onClick={() => copy(code, 'code')}>
+                <Button
+                  variant="secondary"
+                  icon={copied === 'code' ? Check : Copy}
+                  onClick={() => copy(code, 'code')}
+                >
                   {copied === 'code' ? 'Código copiado!' : 'Copiar código'}
                 </Button>
               </div>
@@ -92,17 +124,20 @@ export default function Membros() {
                 href={whatsappShareUrl(group.data!.name, code)}
                 target="_blank"
                 rel="noreferrer"
-                className={buttonClass('primary', true)}
+                className={`${buttonClass('primary', true, 'lg')} bg-[#25D366] text-white hover:bg-[#1ebe5b]`}
               >
+                <MessageCircle className="h-4 w-4" />
                 Enviar no WhatsApp
               </a>
               <div className="flex justify-between">
-                <Button variant="ghost" onClick={() => create.mutate()}>
+                <Button variant="ghost" size="sm" icon={RefreshCw} onClick={() => create.mutate()}>
                   Gerar outro
                 </Button>
                 <Button
                   variant="ghost"
-                  className="text-rose-600"
+                  size="sm"
+                  icon={X}
+                  className="text-rose-600 hover:text-rose-700"
                   onClick={() => {
                     if (
                       window.confirm('Cancelar este convite? O link e o código param de funcionar.')
@@ -116,8 +151,10 @@ export default function Membros() {
             </>
           ) : (
             <>
-              <p className="text-sm text-slate-600">Nenhum convite ativo.</p>
-              <Button full onClick={() => create.mutate()}>
+              <p className="text-sm text-zinc-500">
+                Nenhum convite ativo. Gere um para chamar mais gente.
+              </p>
+              <Button full icon={Link2} onClick={() => create.mutate()}>
                 Gerar convite
               </Button>
             </>
@@ -128,10 +165,8 @@ export default function Membros() {
       )}
 
       <Card>
-        <h2 className="mb-2 font-semibold">
-          {members.length} {members.length === 1 ? 'pessoa' : 'pessoas'}
-        </h2>
-        <ul className="divide-y divide-slate-100">
+        <SectionTitle title={`${members.length} ${members.length === 1 ? 'pessoa' : 'pessoas'}`} />
+        <ul className="divide-y divide-zinc-100">
           {members.map((m) => (
             <li key={m.user_id} className="flex items-center gap-3 py-3">
               <Avatar name={m.full_name} url={m.avatar_url} size={36} />
@@ -140,13 +175,22 @@ export default function Membros() {
                   {m.full_name}
                   {m.user_id === user?.id ? ' (você)' : ''}
                 </p>
-                <p className="text-xs text-slate-500">
-                  {m.role === 'owner' ? 'Dono' : 'Participante'} · {formatCents(m.total_cents)}
+                <p className="text-xs text-zinc-500">
+                  {m.role === 'owner' ? (
+                    <span className="inline-flex items-center gap-1 text-amber-600">
+                      <Crown className="h-3 w-3" /> Dono
+                    </span>
+                  ) : (
+                    'Participante'
+                  )}{' '}
+                  · <span className="num">{formatCents(m.total_cents)}</span>
                 </p>
               </div>
               {isOwner && m.role !== 'owner' && (
                 <button
-                  className="text-sm font-semibold text-rose-600"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 hover:bg-rose-50 hover:text-rose-600"
+                  aria-label={`Remover ${m.full_name}`}
+                  title="Remover"
                   disabled={remove.isPending}
                   onClick={() => {
                     if (
@@ -157,7 +201,7 @@ export default function Membros() {
                       remove.mutate(m.user_id!)
                   }}
                 >
-                  Remover
+                  <UserMinus className="h-4 w-4" />
                 </button>
               )}
             </li>
@@ -165,15 +209,15 @@ export default function Membros() {
         </ul>
         {formers.length > 0 && (
           <>
-            <h3 className="mt-3 text-sm font-semibold text-slate-500">Ex-participantes</h3>
-            <ul className="divide-y divide-slate-100">
+            <h3 className="mt-3 text-sm font-semibold text-zinc-500">Ex-participantes</h3>
+            <ul className="divide-y divide-zinc-100">
               {formers.map((m) => (
                 <li key={m.user_id} className="flex items-center gap-3 py-2 opacity-70">
                   <Avatar name={m.full_name} url={m.avatar_url} size={28} />
                   <span className="flex-1 truncate text-sm">
                     {m.full_name ?? 'Ex-participante'}
                   </span>
-                  <span className="text-xs text-slate-500">{formatCents(m.total_cents)}</span>
+                  <span className="text-xs text-zinc-500">{formatCents(m.total_cents)}</span>
                 </li>
               ))}
             </ul>
@@ -186,6 +230,7 @@ export default function Membros() {
         <Button
           variant="danger"
           full
+          icon={LogOut}
           loading={remove.isPending}
           onClick={async () => {
             if (

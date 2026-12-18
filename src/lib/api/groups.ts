@@ -11,7 +11,7 @@ export type GroupInput = {
   description: string | null
   goal_cents: number
   target_date: string | null
-  emoji: string
+  icon: string
   color: string
 }
 

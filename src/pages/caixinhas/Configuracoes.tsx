@@ -1,6 +1,7 @@
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { GroupForm } from '@/components/GroupForm'
-import { Button, Card, ErrorBox, Loading, PageHeader } from '@/components/ui'
+import { Archive, ArchiveRestore, Trash2 } from 'lucide-react'
+import { Button, Card, ErrorBox, Loading, PageHeader, SectionTitle } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 import { useDeleteGroup, useGroup, useUpdateGroup } from '@/hooks/useGroups'
 
@@ -36,8 +37,8 @@ export default function Configuracoes() {
       </Card>
 
       <Card className="space-y-3">
-        <h2 className="font-semibold">{archived ? 'Caixinha arquivada' : 'Arquivar caixinha'}</h2>
-        <p className="text-sm text-slate-600">
+        <SectionTitle title={archived ? 'Caixinha arquivada' : 'Arquivar caixinha'} />
+        <p className="text-sm text-zinc-600">
           {archived
             ? 'Reative para voltar a aceitar depósitos e convites.'
             : 'A caixinha fica só para consulta: ninguém registra depósitos novos. Dá para reativar depois.'}
@@ -45,6 +46,7 @@ export default function Configuracoes() {
         <Button
           variant="secondary"
           full
+          icon={archived ? ArchiveRestore : Archive}
           loading={update.isPending}
           onClick={() => update.mutate({ archived_at: archived ? null : new Date().toISOString() })}
         >
@@ -52,9 +54,9 @@ export default function Configuracoes() {
         </Button>
       </Card>
 
-      <Card className="space-y-3 border-rose-200">
-        <h2 className="font-semibold text-rose-700">Excluir caixinha</h2>
-        <p className="text-sm text-slate-600">
+      <Card className="space-y-3 border-rose-200/80">
+        <SectionTitle title="Excluir caixinha" />
+        <p className="text-sm text-zinc-600">
           Apaga a caixinha, os membros, os convites e todos os depósitos registrados. Não tem como
           desfazer.
         </p>
@@ -62,6 +64,7 @@ export default function Configuracoes() {
         <Button
           variant="danger"
           full
+          icon={Trash2}
           loading={remove.isPending}
           onClick={async () => {
             const typed = window.prompt(`Para excluir, digite o nome da caixinha: ${g.name}`)

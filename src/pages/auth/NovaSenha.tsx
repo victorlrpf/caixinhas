@@ -40,12 +40,12 @@ export default function NovaSenha() {
   if (!user) {
     return (
       <AuthLayout title="Link inválido">
-        <p className="text-sm text-slate-700">
+        <p className="text-sm text-zinc-700">
           Esse link de redefinição expirou ou já foi usado. Peça um novo.
         </p>
         <Link
           to="/recuperar-senha"
-          className="mt-4 block text-center text-sm font-semibold text-emerald-700"
+          className="mt-4 block text-center text-sm font-medium text-emerald-700"
         >
           Pedir novo link
         </Link>

@@ -28,7 +28,7 @@ export default function RecuperarSenha() {
   return (
     <AuthLayout title="Recuperar senha" subtitle="Enviamos um link para você criar uma senha nova.">
       {sent ? (
-        <p className="text-sm text-slate-700">
+        <p className="text-sm text-zinc-700">
           Se existir uma conta com esse e-mail, o link chega em instantes. Confira também o spam.
         </p>
       ) : (
@@ -48,7 +48,7 @@ export default function RecuperarSenha() {
           </Button>
         </form>
       )}
-      <Link to="/entrar" className="mt-4 block text-center text-sm font-semibold text-emerald-700">
+      <Link to="/entrar" className="mt-4 block text-center text-sm font-medium text-emerald-700">
         Voltar para o login
       </Link>
     </AuthLayout>

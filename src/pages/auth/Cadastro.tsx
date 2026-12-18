@@ -53,13 +53,13 @@ export default function Cadastro() {
   if (sentTo) {
     return (
       <AuthLayout title="Confirme seu e-mail">
-        <p className="text-sm text-slate-700">
+        <p className="text-sm text-zinc-700">
           Enviamos um link de confirmação para <strong>{sentTo}</strong>. Abra o e-mail e toque no
           link para ativar a conta. Se não aparecer, olhe a caixa de spam.
         </p>
         <Link
           to={`/entrar${qs}`}
-          className="mt-4 block text-center text-sm font-semibold text-emerald-700"
+          className="mt-4 block text-center text-sm font-medium text-emerald-700"
         >
           Voltar para o login
         </Link>
@@ -102,9 +102,9 @@ export default function Cadastro() {
         <Button type="submit" full loading={formState.isSubmitting}>
           Criar conta
         </Button>
-        <p className="text-center text-sm text-slate-600">
+        <p className="text-center text-sm text-zinc-600">
           Já tem conta?{' '}
-          <Link to={`/entrar${qs}`} className="font-semibold text-emerald-700 hover:underline">
+          <Link to={`/entrar${qs}`} className="font-medium text-emerald-700 hover:text-emerald-800">
             Entrar
           </Link>
         </p>

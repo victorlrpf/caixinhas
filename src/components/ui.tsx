@@ -7,33 +7,57 @@ import {
   type TextareaHTMLAttributes,
 } from 'react'
 import { Link } from 'react-router-dom'
+import {
+  ChevronDown,
+  ChevronLeft,
+  CircleAlert,
+  Loader2,
+  PiggyBank,
+  type LucideIcon,
+} from 'lucide-react'
+import { errorMessage } from '@/lib/errors'
+import { colorOf, iconOf } from '@/lib/colors'
 
-type Variant = 'primary' | 'secondary' | 'danger' | 'ghost'
+type Variant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'soft'
+type Size = 'md' | 'lg' | 'sm'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-emerald-600 text-white hover:bg-emerald-700 disabled:bg-emerald-300',
+  primary:
+    'bg-zinc-900 text-white shadow-sm hover:bg-zinc-800 active:bg-zinc-950 disabled:bg-zinc-300',
   secondary:
-    'bg-white text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50 disabled:text-slate-400',
-  danger: 'bg-rose-600 text-white hover:bg-rose-700 disabled:bg-rose-300',
-  ghost: 'text-emerald-700 hover:bg-emerald-50 disabled:text-slate-400',
+    'bg-white text-zinc-900 border border-zinc-200 shadow-card hover:bg-zinc-50 disabled:text-zinc-400',
+  danger: 'bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 disabled:text-rose-300',
+  ghost: 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 disabled:text-zinc-400',
+  soft: 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 disabled:text-emerald-300',
 }
 
-export function buttonClass(variant: Variant = 'primary', full = false) {
-  return `inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition ${
+const sizes: Record<Size, string> = {
+  sm: 'h-9 px-3 text-sm',
+  md: 'h-11 px-4 text-sm',
+  lg: 'h-12 px-5 text-[15px]',
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function buttonClass(variant: Variant = 'primary', full = false, size: Size = 'md') {
+  return `inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed ${
     variants[variant]
-  } ${full ? 'w-full' : ''}`
+  } ${sizes[size]} ${full ? 'w-full' : ''}`
 }
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant
+  size?: Size
   full?: boolean
   loading?: boolean
+  icon?: LucideIcon
 }
 
 export function Button({
   variant = 'primary',
+  size = 'md',
   full,
   loading,
+  icon: Icon,
   children,
   disabled,
   className = '',
@@ -41,11 +65,15 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`${buttonClass(variant, full)} ${className}`}
+      className={`${buttonClass(variant, full, size)} ${className}`}
       disabled={disabled || loading}
       {...rest}
     >
-      {loading && <Spinner small />}
+      {loading ? (
+        <Loader2 className="h-4 w-4 animate-spin" />
+      ) : Icon ? (
+        <Icon className="h-4 w-4" />
+      ) : null}
       {children}
     </button>
   )
@@ -54,61 +82,79 @@ export function Button({
 export function LinkButton({
   to,
   variant = 'primary',
+  size = 'md',
   full,
+  icon: Icon,
   children,
 }: {
   to: string
   variant?: Variant
+  size?: Size
   full?: boolean
+  icon?: LucideIcon
   children: ReactNode
 }) {
   return (
-    <Link to={to} className={buttonClass(variant, full)}>
+    <Link to={to} className={buttonClass(variant, full, size)}>
+      {Icon && <Icon className="h-4 w-4" />}
       {children}
     </Link>
   )
 }
 
-export function Spinner({ small }: { small?: boolean }) {
+export function Loading({ label = 'Carregando...' }: { label?: string }) {
   return (
-    <span
-      aria-hidden
-      className={`inline-block animate-spin rounded-full border-2 border-current border-t-transparent ${
-        small ? 'h-4 w-4' : 'h-6 w-6'
-      }`}
-    />
+    <div className="flex items-center justify-center gap-2 py-16 text-zinc-400" role="status">
+      <Loader2 className="h-5 w-5 animate-spin" /> <span className="text-sm">{label}</span>
+    </div>
   )
 }
 
-export function Loading({ label = 'Carregando...' }: { label?: string }) {
-  return (
-    <div className="flex items-center justify-center gap-3 py-16 text-slate-500" role="status">
-      <Spinner /> <span className="text-sm">{label}</span>
-    </div>
-  )
+export function Skeleton({ className = '' }: { className?: string }) {
+  return <div className={`animate-pulse rounded-xl bg-zinc-200/70 ${className}`} />
 }
 
 export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   return (
     <div
-      className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+      className="flex gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
       role="alert"
     >
-      <p>{errorMessage(error)}</p>
-      {onRetry && (
-        <button className="mt-2 font-semibold underline" onClick={onRetry}>
-          Tentar de novo
-        </button>
-      )}
+      <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
+      <div>
+        <p>{errorMessage(error)}</p>
+        {onRetry && (
+          <button className="mt-1 font-medium underline underline-offset-2" onClick={onRetry}>
+            Tentar de novo
+          </button>
+        )}
+      </div>
     </div>
   )
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-sm ${className}`}>
+    <div className={`rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-card ${className}`}>
       {children}
     </div>
+  )
+}
+
+export function SectionTitle({ title, action }: { title: string; action?: ReactNode }) {
+  return (
+    <div className="mb-3 flex items-center justify-between">
+      <h2 className="text-[15px] font-semibold tracking-tight">{title}</h2>
+      {action}
+    </div>
+  )
+}
+
+export function TextLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <Link to={to} className="text-sm font-medium text-emerald-700 hover:text-emerald-800">
+      {children}
+    </Link>
   )
 }
 
@@ -126,23 +172,23 @@ export function Field({
   htmlFor?: string
 }) {
   return (
-    <div className="space-y-1">
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-700">
+    <div className="space-y-1.5">
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-zinc-700">
         {label}
       </label>
       {children}
-      {hint && !error && <p className="text-xs text-slate-500">{hint}</p>}
-      {error && <p className="text-xs text-rose-600">{error}</p>}
+      {hint && !error && <p className="text-xs text-zinc-500">{hint}</p>}
+      {error && <p className="text-xs font-medium text-rose-600">{error}</p>}
     </div>
   )
 }
 
 const inputBase =
-  'block w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 focus:outline-none disabled:bg-slate-100'
+  'block w-full rounded-xl border border-zinc-200 bg-zinc-50/60 px-3.5 text-[15px] text-zinc-900 placeholder:text-zinc-400 transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:outline-none disabled:opacity-60'
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   function Input({ className = '', ...rest }, ref) {
-    return <input ref={ref} className={`${inputBase} ${className}`} {...rest} />
+    return <input ref={ref} className={`${inputBase} h-12 ${className}`} {...rest} />
   },
 )
 
@@ -150,40 +196,52 @@ export const TextArea = forwardRef<
   HTMLTextAreaElement,
   TextareaHTMLAttributes<HTMLTextAreaElement>
 >(function TextArea({ className = '', ...rest }, ref) {
-  return <textarea ref={ref} className={`${inputBase} ${className}`} rows={3} {...rest} />
+  return <textarea ref={ref} className={`${inputBase} py-3 ${className}`} rows={3} {...rest} />
 })
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
   function Select({ className = '', children, ...rest }, ref) {
     return (
-      <select ref={ref} className={`${inputBase} ${className}`} {...rest}>
-        {children}
-      </select>
+      <div className="relative">
+        <select
+          ref={ref}
+          className={`${inputBase} h-12 appearance-none pr-10 ${className}`}
+          {...rest}
+        >
+          {children}
+        </select>
+        <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -tranzinc-y-1/2 text-zinc-400" />
+      </div>
     )
   },
 )
 
 export function PageHeader({
   title,
+  subtitle,
   back,
   action,
 }: {
   title: string
+  subtitle?: string
   back?: string
   action?: ReactNode
 }) {
   return (
-    <div className="mb-4 flex items-center gap-2">
+    <div className="mb-5 flex items-center gap-3">
       {back && (
         <Link
           to={back}
-          className="-ml-2 rounded-full p-2 text-slate-600 hover:bg-slate-100"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-card hover:bg-zinc-50"
           aria-label="Voltar"
         >
-          ←
+          <ChevronLeft className="h-5 w-5" />
         </Link>
       )}
-      <h1 className="flex-1 text-xl font-bold">{title}</h1>
+      <div className="min-w-0 flex-1">
+        <h1 className="truncate text-xl font-semibold tracking-tight">{title}</h1>
+        {subtitle && <p className="truncate text-sm text-zinc-500">{subtitle}</p>}
+      </div>
       {action}
     </div>
   )
@@ -209,7 +267,7 @@ export function Avatar({
       <img
         src={url}
         alt=""
-        className="rounded-full object-cover"
+        className="shrink-0 rounded-full object-cover ring-2 ring-white"
         style={{ width: size, height: size }}
       />
     )
@@ -217,58 +275,91 @@ export function Avatar({
   return (
     <span
       aria-hidden
-      className="inline-flex items-center justify-center rounded-full bg-emerald-100 font-semibold text-emerald-800"
-      style={{ width: size, height: size, fontSize: size * 0.38 }}
+      className="inline-flex shrink-0 items-center justify-center rounded-full bg-zinc-100 font-semibold text-zinc-600 ring-2 ring-white"
+      style={{ width: size, height: size, fontSize: size * 0.36 }}
     >
       {initials || '?'}
     </span>
   )
 }
 
+export function GroupIcon({
+  icon,
+  color,
+  size = 'md',
+}: {
+  icon: string | null | undefined
+  color: string | null | undefined
+  size?: 'sm' | 'md' | 'lg'
+}) {
+  const Icon = iconOf(icon)
+  const c = colorOf(color)
+  const box =
+    size === 'lg'
+      ? 'h-14 w-14 rounded-2xl'
+      : size === 'sm'
+        ? 'h-9 w-9 rounded-lg'
+        : 'h-11 w-11 rounded-xl'
+  const ic = size === 'lg' ? 'h-7 w-7' : size === 'sm' ? 'h-4 w-4' : 'h-5 w-5'
+  return (
+    <span className={`flex shrink-0 items-center justify-center ${box} ${c.soft}`} aria-hidden>
+      <Icon className={ic} strokeWidth={2} />
+    </span>
+  )
+}
+
+export function Logo({ compact }: { compact?: boolean }) {
+  return (
+    <span className="flex items-center gap-2">
+      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-sm">
+        <PiggyBank className="h-[18px] w-[18px]" strokeWidth={2.2} />
+      </span>
+      {!compact && <span className="text-[17px] font-semibold tracking-tight">Caixinha</span>}
+    </span>
+  )
+}
+
 export function EmptyState({
-  emoji,
+  icon: Icon,
   title,
   text,
   action,
 }: {
-  emoji: string
+  icon: LucideIcon
   title: string
   text?: string
   action?: ReactNode
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
-      <div className="text-4xl" aria-hidden>
-        {emoji}
-      </div>
-      <h2 className="mt-3 text-base font-semibold">{title}</h2>
-      {text && <p className="mt-1 text-sm text-slate-500">{text}</p>}
-      {action && <div className="mt-5">{action}</div>}
+    <div className="flex flex-col items-center rounded-2xl border border-dashed border-zinc-300 bg-white/60 px-6 py-10 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-500">
+        <Icon className="h-6 w-6" />
+      </span>
+      <h2 className="mt-4 text-[15px] font-semibold">{title}</h2>
+      {text && <p className="mt-1 max-w-xs text-sm text-zinc-500">{text}</p>}
+      {action && <div className="mt-5 w-full max-w-xs">{action}</div>}
     </div>
   )
 }
 
-/** Traduz erros comuns do Supabase para português */
-export function errorMessage(error: unknown): string {
-  const msg =
-    typeof error === 'string'
-      ? error
-      : error && typeof error === 'object' && 'message' in error
-        ? String((error as { message: unknown }).message)
-        : 'Algo deu errado.'
-  const map: Record<string, string> = {
-    'Invalid login credentials': 'E-mail ou senha incorretos.',
-    'Email not confirmed': 'Confirme seu e-mail pelo link que enviamos antes de entrar.',
-    'User already registered': 'Já existe uma conta com esse e-mail.',
-    'Failed to fetch': 'Sem conexão com o servidor. Confira sua internet.',
-    'New password should be different from the old password.':
-      'A nova senha precisa ser diferente da atual.',
+export function Notice({
+  tone = 'info',
+  icon: Icon,
+  children,
+}: {
+  tone?: 'info' | 'warning' | 'success'
+  icon?: LucideIcon
+  children: ReactNode
+}) {
+  const tones = {
+    info: 'bg-zinc-100 text-zinc-700',
+    warning: 'bg-amber-50 text-amber-800 border border-amber-200',
+    success: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
   }
-  for (const [k, v] of Object.entries(map)) if (msg.includes(k)) return v
-  if (/rate limit/i.test(msg))
-    return 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.'
-  if (/Password should be at least/i.test(msg))
-    return 'A senha precisa ter pelo menos 6 caracteres.'
-  if (/row-level security/i.test(msg)) return 'Você não tem permissão para fazer isso.'
-  return msg
+  return (
+    <div className={`flex gap-3 rounded-xl p-3.5 text-sm ${tones[tone]}`}>
+      {Icon && <Icon className="mt-0.5 h-4 w-4 shrink-0" />}
+      <div>{children}</div>
+    </div>
+  )
 }

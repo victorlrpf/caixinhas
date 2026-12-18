@@ -2,7 +2,18 @@ import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Avatar, Button, Card, ErrorBox, Field, Input, Loading, PageHeader } from '@/components/ui'
+import { Camera, KeyRound, LogOut } from 'lucide-react'
+import {
+  Avatar,
+  Button,
+  Card,
+  ErrorBox,
+  Field,
+  Input,
+  Loading,
+  PageHeader,
+  SectionTitle,
+} from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 import { useProfile, useUpdateProfile } from '@/hooks/useProfile'
 import { signOut, updatePassword } from '@/lib/api/auth'
@@ -39,12 +50,22 @@ export default function Perfil() {
       <PageHeader title="Perfil" />
 
       <Card className="flex items-center gap-4">
-        <Avatar name={profile.data?.full_name} url={profile.data?.avatar_url} size={64} />
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold">{profile.data?.full_name}</p>
-          <p className="truncate text-sm text-slate-500">{user?.email}</p>
+        <div className="relative">
+          <Avatar name={profile.data?.full_name} url={profile.data?.avatar_url} size={72} />
           <button
-            className="mt-1 text-sm font-semibold text-emerald-700"
+            className="absolute -right-1 -bottom-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-zinc-900 text-white"
+            onClick={() => fileRef.current?.click()}
+            disabled={update.isPending}
+            aria-label="Trocar foto"
+          >
+            <Camera className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-lg font-semibold tracking-tight">{profile.data?.full_name}</p>
+          <p className="truncate text-sm text-zinc-500">{user?.email}</p>
+          <button
+            className="mt-1 text-sm font-medium text-emerald-700"
             onClick={() => fileRef.current?.click()}
             disabled={update.isPending}
           >
@@ -100,7 +121,7 @@ export default function Perfil() {
           })}
           noValidate
         >
-          <h2 className="font-semibold">Trocar senha</h2>
+          <SectionTitle title="Trocar senha" />
           <Field
             label="Nova senha"
             htmlFor="np"
@@ -123,13 +144,18 @@ export default function Perfil() {
           </Field>
           {passErr ? <ErrorBox error={passErr} /> : null}
           {passMsg && <p className="text-sm text-emerald-700">{passMsg}</p>}
-          <Button type="submit" variant="secondary" loading={passForm.formState.isSubmitting}>
+          <Button
+            type="submit"
+            variant="secondary"
+            icon={KeyRound}
+            loading={passForm.formState.isSubmitting}
+          >
             Trocar senha
           </Button>
         </form>
       </Card>
 
-      <Button variant="danger" full onClick={() => signOut()}>
+      <Button variant="danger" full icon={LogOut} onClick={() => signOut()}>
         Sair da conta
       </Button>
     </div>

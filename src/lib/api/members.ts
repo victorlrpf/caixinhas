@@ -5,7 +5,7 @@ export type Invite = Tables<'invites'>
 export type InvitePreview = {
   group_id: string | null
   group_name: string | null
-  emoji: string | null
+  icon: string | null
   color: string | null
   owner_name: string | null
   members_count: number | null

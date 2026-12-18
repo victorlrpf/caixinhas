@@ -23,10 +23,11 @@ export default function RegistrarDeposito() {
 
   return (
     <div>
-      <PageHeader title="Registrar depósito" back={`/caixinhas/${id}`} />
-      <p className="mb-3 text-sm text-slate-600">
-        {group.data?.emoji} {group.data?.name}
-      </p>
+      <PageHeader
+        title="Registrar depósito"
+        subtitle={group.data?.name}
+        back={`/caixinhas/${id}`}
+      />
       <Card>
         <DepositForm
           submitLabel="Salvar depósito"

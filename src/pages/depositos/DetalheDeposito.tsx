@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { DepositForm } from '@/components/DepositForm'
+import { CalendarDays, Landmark, Pencil, StickyNote, Trash2 } from 'lucide-react'
 import { Avatar, Button, Card, ErrorBox, Loading, PageHeader } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 import { useDeposit } from '@/hooks/useDeposits'
@@ -54,18 +55,27 @@ export default function DetalheDeposito() {
     <div className="space-y-4">
       <PageHeader title="Depósito" back={back} />
       <Card className="space-y-4">
-        <p className="text-3xl font-bold text-emerald-700">{formatCents(d.amount_cents)}</p>
-        <dl className="grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <p className="text-sm text-zinc-500">Valor guardado</p>
+          <p className="num text-4xl font-semibold tracking-tight text-emerald-600">
+            +{formatCents(d.amount_cents)}
+          </p>
+        </div>
+        <dl className="grid grid-cols-2 gap-4 border-t border-zinc-100 pt-4 text-sm">
           <div>
-            <dt className="text-slate-500">Onde guardou</dt>
+            <dt className="flex items-center gap-1.5 text-zinc-500">
+              <Landmark className="h-3.5 w-3.5" /> Onde guardou
+            </dt>
             <dd className="font-medium">{d.institution}</dd>
           </div>
           <div>
-            <dt className="text-slate-500">Dia</dt>
+            <dt className="flex items-center gap-1.5 text-zinc-500">
+              <CalendarDays className="h-3.5 w-3.5" /> Dia
+            </dt>
             <dd className="font-medium">{formatDay(d.deposited_on)}</dd>
           </div>
           <div className="col-span-2">
-            <dt className="text-slate-500">Quem guardou</dt>
+            <dt className="text-zinc-500">Quem guardou</dt>
             <dd className="mt-1 flex items-center gap-2 font-medium">
               <Avatar name={d.author?.full_name} url={d.author?.avatar_url} size={28} />
               {d.author?.full_name ?? 'Ex-participante'}
@@ -74,7 +84,9 @@ export default function DetalheDeposito() {
           </div>
           {d.note && (
             <div className="col-span-2">
-              <dt className="text-slate-500">Observação</dt>
+              <dt className="flex items-center gap-1.5 text-zinc-500">
+                <StickyNote className="h-3.5 w-3.5" /> Observação
+              </dt>
               <dd className="font-medium whitespace-pre-wrap">{d.note}</dd>
             </div>
           )}
@@ -86,7 +98,7 @@ export default function DetalheDeposito() {
 
       <div className="flex flex-col gap-2">
         {isAuthor && !archived && (
-          <Button variant="secondary" full onClick={() => setEditing(true)}>
+          <Button variant="secondary" full icon={Pencil} onClick={() => setEditing(true)}>
             Editar
           </Button>
         )}
@@ -94,6 +106,7 @@ export default function DetalheDeposito() {
           <Button
             variant="danger"
             full
+            icon={Trash2}
             loading={remove.isPending}
             onClick={async () => {
               const who = isAuthor

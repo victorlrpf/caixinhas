@@ -60,7 +60,10 @@ export default function Entrar() {
           <Link to="/recuperar-senha" className="text-emerald-700 hover:underline">
             Esqueci a senha
           </Link>
-          <Link to={`/cadastro${qs}`} className="font-semibold text-emerald-700 hover:underline">
+          <Link
+            to={`/cadastro${qs}`}
+            className="font-medium text-emerald-700 hover:text-emerald-800"
+          >
             Criar conta
           </Link>
         </div>

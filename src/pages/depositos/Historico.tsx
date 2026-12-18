@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
+import { SearchX } from 'lucide-react'
 import { DepositRow } from '@/components/DepositRow'
 import {
   Card,
@@ -60,7 +61,7 @@ export default function Historico() {
     <div className="space-y-4">
       <PageHeader title="Histórico" back={`/caixinhas/${id}`} />
 
-      <Card className="grid gap-3 sm:grid-cols-3">
+      <Card className="grid gap-3 p-4 sm:grid-cols-3">
         <Field label="Pessoa" htmlFor="f-pessoa">
           <Select
             id="f-pessoa"
@@ -100,7 +101,7 @@ export default function Historico() {
       </Card>
 
       <div className="flex items-center justify-between text-sm">
-        <span className="text-slate-600">
+        <span className="text-zinc-600">
           {deposits.data?.length ?? 0} {deposits.data?.length === 1 ? 'depósito' : 'depósitos'}
         </span>
         <span>
@@ -122,7 +123,7 @@ export default function Historico() {
       ) : null}
       {deposits.data?.length === 0 && (
         <EmptyState
-          emoji="🔎"
+          icon={SearchX}
           title={hasFilter ? 'Nenhum depósito com esses filtros' : 'Nenhum depósito ainda'}
         />
       )}
@@ -130,12 +131,14 @@ export default function Historico() {
       {groups.map(([month, items]) => (
         <Card key={month}>
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold">{formatMonth(`${month}-01`)}</h2>
-            <span className="text-sm text-slate-600">
+            <h2 className="text-[15px] font-semibold tracking-tight">
+              {formatMonth(`${month}-01`)}
+            </h2>
+            <span className="text-sm text-zinc-600">
               {formatCents(items.reduce((s, d) => s + d.amount_cents, 0))}
             </span>
           </div>
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-zinc-100">
             {items.map((d) => (
               <DepositRow key={d.id} deposit={d} groupId={id!} />
             ))}

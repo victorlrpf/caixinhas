@@ -1,7 +1,8 @@
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Button, ErrorBox, Field, Input, TextArea } from './ui'
+import { Info } from 'lucide-react'
+import { Button, ErrorBox, Field, Input, Notice, TextArea } from './ui'
 import { COMMON_INSTITUTIONS, type DepositInput } from '@/lib/api/deposits'
 import { maskBRL, parseBRLToCents, todayInBrasilia } from '@/lib/format'
 
@@ -47,7 +48,7 @@ export function DepositForm({
   return (
     <form
       noValidate
-      className="space-y-4"
+      className="space-y-5"
       onSubmit={handleSubmit((v) =>
         onSubmit({
           amount_cents: parseBRLToCents(v.amount)!,
@@ -63,7 +64,7 @@ export function DepositForm({
           name="amount"
           render={({ field }) => (
             <div className="relative">
-              <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-500">
+              <span className="pointer-events-none absolute top-1/2 left-4 -tranzinc-y-1/2 text-lg font-medium text-zinc-400">
                 R$
               </span>
               <Input
@@ -71,7 +72,7 @@ export function DepositForm({
                 inputMode="numeric"
                 placeholder="0,00"
                 autoFocus={!initial}
-                className="pl-10 text-lg font-semibold"
+                className="num h-16 pl-12 text-2xl font-semibold tracking-tight"
                 value={field.value}
                 onChange={(e) => field.onChange(maskBRL(e.target.value))}
                 onBlur={field.onBlur}
@@ -97,14 +98,16 @@ export function DepositForm({
             <option key={i} value={i} />
           ))}
         </datalist>
-        <div className="flex flex-wrap gap-2 pt-1">
+        <div className="flex flex-wrap gap-1.5 pt-1.5">
           {COMMON_INSTITUTIONS.slice(0, 6).map((i) => (
             <button
               type="button"
               key={i}
               onClick={() => setValue('institution', i, { shouldValidate: true })}
-              className={`rounded-full px-3 py-1 text-xs font-medium ${
-                institution === i ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'
+              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                institution === i
+                  ? 'border-zinc-900 bg-zinc-900 text-white'
+                  : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300'
               }`}
             >
               {i}
@@ -123,12 +126,12 @@ export function DepositForm({
       <Field label="Observação (opcional)" htmlFor="note" error={formState.errors.note?.message}>
         <TextArea id="note" placeholder="Ex.: parte do 13º" {...register('note')} />
       </Field>
-      <p className="text-xs text-slate-500">
+      <Notice icon={Info}>
         O app só registra o depósito: o dinheiro fica na sua conta, e ninguém confere saldo em
         banco.
-      </p>
+      </Notice>
       {error ? <ErrorBox error={error} /> : null}
-      <Button type="submit" full loading={formState.isSubmitting}>
+      <Button type="submit" size="lg" full loading={formState.isSubmitting}>
         {submitLabel}
       </Button>
     </form>

@@ -1,3 +1,19 @@
+import type { LucideIcon } from 'lucide-react'
+import {
+  Car,
+  Gem,
+  Gift,
+  GraduationCap,
+  House,
+  PartyPopper,
+  PiggyBank,
+  Pizza,
+  Plane,
+  TreePalm,
+  Trophy,
+  Wallet,
+} from 'lucide-react'
+
 export const GROUP_COLORS = [
   'emerald',
   'sky',
@@ -10,79 +26,123 @@ export const GROUP_COLORS = [
 ] as const
 export type GroupColor = (typeof GROUP_COLORS)[number]
 
+type ColorSet = {
+  label: string
+  swatch: string
+  soft: string
+  text: string
+  bar: string
+  ring: string
+  gradient: string
+  stroke: string
+}
+
 /** Classes completas escritas por extenso para o Tailwind encontrar. */
-export const colorClasses: Record<
-  GroupColor,
-  { bg: string; soft: string; text: string; bar: string; ring: string; label: string }
-> = {
+export const colorClasses: Record<GroupColor, ColorSet> = {
   emerald: {
-    bg: 'bg-emerald-600',
-    soft: 'bg-emerald-50',
+    label: 'Verde',
+    swatch: 'bg-emerald-500',
+    soft: 'bg-emerald-50 text-emerald-700',
     text: 'text-emerald-700',
     bar: 'bg-emerald-500',
     ring: 'ring-emerald-500',
-    label: 'Verde',
+    gradient: 'from-emerald-500 to-teal-700',
+    stroke: 'stroke-emerald-500',
   },
   sky: {
-    bg: 'bg-sky-600',
-    soft: 'bg-sky-50',
+    label: 'Azul',
+    swatch: 'bg-sky-500',
+    soft: 'bg-sky-50 text-sky-700',
     text: 'text-sky-700',
     bar: 'bg-sky-500',
     ring: 'ring-sky-500',
-    label: 'Azul',
+    gradient: 'from-sky-500 to-blue-700',
+    stroke: 'stroke-sky-500',
   },
   violet: {
-    bg: 'bg-violet-600',
-    soft: 'bg-violet-50',
+    label: 'Roxo',
+    swatch: 'bg-violet-500',
+    soft: 'bg-violet-50 text-violet-700',
     text: 'text-violet-700',
     bar: 'bg-violet-500',
     ring: 'ring-violet-500',
-    label: 'Roxo',
+    gradient: 'from-violet-500 to-purple-800',
+    stroke: 'stroke-violet-500',
   },
   rose: {
-    bg: 'bg-rose-600',
-    soft: 'bg-rose-50',
+    label: 'Rosa',
+    swatch: 'bg-rose-500',
+    soft: 'bg-rose-50 text-rose-700',
     text: 'text-rose-700',
     bar: 'bg-rose-500',
     ring: 'ring-rose-500',
-    label: 'Rosa',
+    gradient: 'from-rose-500 to-pink-700',
+    stroke: 'stroke-rose-500',
   },
   amber: {
-    bg: 'bg-amber-500',
-    soft: 'bg-amber-50',
+    label: 'Laranja',
+    swatch: 'bg-amber-500',
+    soft: 'bg-amber-50 text-amber-700',
     text: 'text-amber-700',
     bar: 'bg-amber-500',
     ring: 'ring-amber-500',
-    label: 'Amarelo',
+    gradient: 'from-amber-500 to-orange-700',
+    stroke: 'stroke-amber-500',
   },
   teal: {
-    bg: 'bg-teal-600',
-    soft: 'bg-teal-50',
+    label: 'Turquesa',
+    swatch: 'bg-teal-500',
+    soft: 'bg-teal-50 text-teal-700',
     text: 'text-teal-700',
     bar: 'bg-teal-500',
     ring: 'ring-teal-500',
-    label: 'Turquesa',
+    gradient: 'from-teal-500 to-cyan-800',
+    stroke: 'stroke-teal-500',
   },
   indigo: {
-    bg: 'bg-indigo-600',
-    soft: 'bg-indigo-50',
+    label: 'Anil',
+    swatch: 'bg-indigo-500',
+    soft: 'bg-indigo-50 text-indigo-700',
     text: 'text-indigo-700',
     bar: 'bg-indigo-500',
     ring: 'ring-indigo-500',
-    label: 'Anil',
+    gradient: 'from-indigo-500 to-indigo-800',
+    stroke: 'stroke-indigo-500',
   },
   slate: {
-    bg: 'bg-slate-700',
-    soft: 'bg-slate-100',
-    text: 'text-slate-700',
-    bar: 'bg-slate-500',
-    ring: 'ring-slate-500',
-    label: 'Cinza',
+    label: 'Grafite',
+    swatch: 'bg-zinc-700',
+    soft: 'bg-zinc-100 text-zinc-700',
+    text: 'text-zinc-700',
+    bar: 'bg-zinc-700',
+    ring: 'ring-zinc-700',
+    gradient: 'from-zinc-700 to-zinc-950',
+    stroke: 'stroke-zinc-700',
   },
 }
 
-export function colorOf(color: string | null | undefined) {
-  return colorClasses[(color as GroupColor) in colorClasses ? (color as GroupColor) : 'emerald']
+export function colorOf(color: string | null | undefined): ColorSet {
+  return color && color in colorClasses ? colorClasses[color as GroupColor] : colorClasses.emerald
 }
 
-export const EMOJIS = ['🐷', '✈️', '🏖️', '🎁', '🏠', '🚗', '🎓', '💍', '🎉', '🍕', '⚽', '💰']
+export const GROUP_ICONS = {
+  'piggy-bank': { icon: PiggyBank, label: 'Cofrinho' },
+  plane: { icon: Plane, label: 'Viagem' },
+  palmtree: { icon: TreePalm, label: 'Praia' },
+  gift: { icon: Gift, label: 'Presente' },
+  house: { icon: House, label: 'Casa' },
+  car: { icon: Car, label: 'Carro' },
+  'graduation-cap': { icon: GraduationCap, label: 'Estudos' },
+  gem: { icon: Gem, label: 'Casamento' },
+  'party-popper': { icon: PartyPopper, label: 'Festa' },
+  pizza: { icon: Pizza, label: 'Comida' },
+  trophy: { icon: Trophy, label: 'Esporte' },
+  wallet: { icon: Wallet, label: 'Reserva' },
+} satisfies Record<string, { icon: LucideIcon; label: string }>
+
+export type GroupIconKey = keyof typeof GROUP_ICONS
+export const GROUP_ICON_KEYS = Object.keys(GROUP_ICONS) as GroupIconKey[]
+
+export function iconOf(key: string | null | undefined): LucideIcon {
+  return key && key in GROUP_ICONS ? GROUP_ICONS[key as GroupIconKey].icon : PiggyBank
+}

@@ -2,7 +2,8 @@ import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Button, ErrorBox, Field, Input, TextArea } from './ui'
-import { EMOJIS, GROUP_COLORS, colorClasses } from '@/lib/colors'
+import { Check } from 'lucide-react'
+import { GROUP_COLORS, GROUP_ICONS, GROUP_ICON_KEYS, colorClasses } from '@/lib/colors'
 import { maskBRL, parseBRLToCents, todayInBrasilia } from '@/lib/format'
 import type { GroupInput } from '@/lib/api/groups'
 
@@ -13,7 +14,7 @@ const schema = z.object({
   target_date: z
     .string()
     .refine((v) => !v || v >= todayInBrasilia(), 'A data-alvo precisa ser hoje ou depois.'),
-  emoji: z.string().min(1),
+  icon: z.enum(GROUP_ICON_KEYS as [string, ...string[]]),
   color: z.enum(GROUP_COLORS),
 })
 type Form = z.infer<typeof schema>
@@ -36,24 +37,24 @@ export function GroupForm({
       description: initial?.description ?? '',
       goal: initial?.goal_cents ? maskBRL(String(initial.goal_cents)) : '',
       target_date: initial?.target_date ?? '',
-      emoji: initial?.emoji ?? '🐷',
+      icon: initial?.icon && initial.icon in GROUP_ICONS ? initial.icon : 'piggy-bank',
       color: (initial?.color as Form['color']) ?? 'emerald',
     },
   })
-  const selectedEmoji = watch('emoji')
+  const selectedIcon = watch('icon')
   const selectedColor = watch('color')
 
   return (
     <form
       noValidate
-      className="space-y-4"
+      className="space-y-5"
       onSubmit={handleSubmit((v) =>
         onSubmit({
           name: v.name.trim(),
           description: v.description.trim() || null,
           goal_cents: parseBRLToCents(v.goal)!,
           target_date: v.target_date || null,
-          emoji: v.emoji,
+          icon: v.icon,
           color: v.color,
         }),
       )}
@@ -67,14 +68,14 @@ export function GroupForm({
           name="goal"
           render={({ field }) => (
             <div className="relative">
-              <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-500">
+              <span className="pointer-events-none absolute top-1/2 left-3.5 -tranzinc-y-1/2 text-sm font-medium text-zinc-400">
                 R$
               </span>
               <Input
                 id="goal"
                 inputMode="numeric"
                 placeholder="0,00"
-                className="pl-10"
+                className="num pl-11"
                 value={field.value}
                 onChange={(e) => field.onChange(maskBRL(e.target.value))}
                 onBlur={field.onBlur}
@@ -102,26 +103,33 @@ export function GroupForm({
           {...register('description')}
         />
       </Field>
-      <Field label="Emoji">
+      <Field label="Ícone">
         <Controller
           control={control}
-          name="emoji"
+          name="icon"
           render={({ field }) => (
-            <div className="flex flex-wrap gap-2">
-              {EMOJIS.map((e) => (
-                <button
-                  type="button"
-                  key={e}
-                  onClick={() => field.onChange(e)}
-                  aria-label={`Emoji ${e}`}
-                  aria-pressed={selectedEmoji === e}
-                  className={`flex h-11 w-11 items-center justify-center rounded-xl text-xl ${
-                    selectedEmoji === e ? 'bg-emerald-100 ring-2 ring-emerald-500' : 'bg-slate-100'
-                  }`}
-                >
-                  {e}
-                </button>
-              ))}
+            <div className="grid grid-cols-6 gap-2">
+              {GROUP_ICON_KEYS.map((key) => {
+                const { icon: Icon, label } = GROUP_ICONS[key]
+                const active = selectedIcon === key
+                return (
+                  <button
+                    type="button"
+                    key={key}
+                    onClick={() => field.onChange(key)}
+                    aria-label={label}
+                    title={label}
+                    aria-pressed={active}
+                    className={`flex aspect-square items-center justify-center rounded-xl border transition ${
+                      active
+                        ? 'border-zinc-900 bg-zinc-900 text-white'
+                        : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300'
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </button>
+                )
+              })}
             </div>
           )}
         />
@@ -131,25 +139,28 @@ export function GroupForm({
           control={control}
           name="color"
           render={({ field }) => (
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               {GROUP_COLORS.map((c) => (
                 <button
                   type="button"
                   key={c}
                   onClick={() => field.onChange(c)}
                   aria-label={colorClasses[c].label}
+                  title={colorClasses[c].label}
                   aria-pressed={selectedColor === c}
-                  className={`h-9 w-9 rounded-full ${colorClasses[c].bg} ${
-                    selectedColor === c ? 'ring-4 ring-offset-2 ' + colorClasses[c].ring : ''
+                  className={`flex h-9 w-9 items-center justify-center rounded-full text-white ${colorClasses[c].swatch} ${
+                    selectedColor === c ? 'ring-2 ring-offset-2 ' + colorClasses[c].ring : ''
                   }`}
-                />
+                >
+                  {selectedColor === c && <Check className="h-4 w-4" strokeWidth={3} />}
+                </button>
               ))}
             </div>
           )}
         />
       </Field>
       {error ? <ErrorBox error={error} /> : null}
-      <Button type="submit" full loading={formState.isSubmitting}>
+      <Button type="submit" size="lg" full loading={formState.isSubmitting}>
         {submitLabel}
       </Button>
     </form>

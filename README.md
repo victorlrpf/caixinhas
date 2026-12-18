@@ -27,6 +27,18 @@ As migrations ficam em `supabase/migrations`, na ordem em que foram aplicadas no
 Todas as regras de acesso estão no banco (RLS e funções), então o futuro app em React Native pode usar
 o mesmo backend sem mudanças.
 
+## Lembretes de depósito
+
+- Cada caixinha pode ter um dia do mês (`groups.reminder_day`). A partir desse dia, quem ainda não
+  depositou no mês vê um aviso no app (view `my_deposit_reminders`).
+- Quem liga as notificações no Perfil recebe uma notificação no aparelho (Web Push do app instalado;
+  no iPhone só funciona com o app na tela de início).
+- Envio: todo dia às 9h de Brasília o `pg_cron` chama a Edge Function `lembretes-deposito`
+  (`supabase/functions`), que manda uma notificação por caixinha por mês (`reminder_deliveries`).
+- As chaves VAPID e o segredo do agendamento ficam no Vault do Supabase; a função gera as chaves na
+  primeira vez (modo `setup`). Nada disso fica no repositório.
+- Para publicar a função de novo: deploy com `verify_jwt = false` (ela confere o segredo ou o login).
+
 ## Estrutura
 
 ```

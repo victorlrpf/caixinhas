@@ -10,6 +10,9 @@ import Perfil from '@/pages/Perfil'
 import MinhasCaixinhas from '@/pages/caixinhas/MinhasCaixinhas'
 import NovaCaixinha from '@/pages/caixinhas/NovaCaixinha'
 import DetalheCaixinha from '@/pages/caixinhas/DetalheCaixinha'
+import RegistrarDeposito from '@/pages/depositos/RegistrarDeposito'
+import Historico from '@/pages/depositos/Historico'
+import DetalheDeposito from '@/pages/depositos/DetalheDeposito'
 
 export default function App() {
   return (
@@ -37,15 +40,9 @@ export default function App() {
           <Route index element={<MinhasCaixinhas />} />
           <Route path="/caixinhas/nova" element={<NovaCaixinha />} />
           <Route path="/caixinhas/:id" element={<DetalheCaixinha />} />
-          <Route
-            path="/caixinhas/:id/depositar"
-            element={<Placeholder title="Registrar depósito" />}
-          />
-          <Route path="/caixinhas/:id/depositos" element={<Placeholder title="Histórico" />} />
-          <Route
-            path="/caixinhas/:id/depositos/:depositoId"
-            element={<Placeholder title="Depósito" />}
-          />
+          <Route path="/caixinhas/:id/depositar" element={<RegistrarDeposito />} />
+          <Route path="/caixinhas/:id/depositos" element={<Historico />} />
+          <Route path="/caixinhas/:id/depositos/:depositoId" element={<DetalheDeposito />} />
           <Route
             path="/caixinhas/:id/membros"
             element={<Placeholder title="Membros e convites" />}

@@ -13,6 +13,9 @@ import DetalheCaixinha from '@/pages/caixinhas/DetalheCaixinha'
 import RegistrarDeposito from '@/pages/depositos/RegistrarDeposito'
 import Historico from '@/pages/depositos/Historico'
 import DetalheDeposito from '@/pages/depositos/DetalheDeposito'
+import Membros from '@/pages/membros/Membros'
+import Convite from '@/pages/membros/Convite'
+import EntrarComCodigo from '@/pages/membros/EntrarComCodigo'
 
 export default function App() {
   return (
@@ -43,16 +46,13 @@ export default function App() {
           <Route path="/caixinhas/:id/depositar" element={<RegistrarDeposito />} />
           <Route path="/caixinhas/:id/depositos" element={<Historico />} />
           <Route path="/caixinhas/:id/depositos/:depositoId" element={<DetalheDeposito />} />
-          <Route
-            path="/caixinhas/:id/membros"
-            element={<Placeholder title="Membros e convites" />}
-          />
+          <Route path="/caixinhas/:id/membros" element={<Membros />} />
           <Route
             path="/caixinhas/:id/configuracoes"
             element={<Placeholder title="Configurações" />}
           />
-          <Route path="/convite/:codigo" element={<Placeholder title="Convite" />} />
-          <Route path="/entrar-com-codigo" element={<Placeholder title="Entrar com código" />} />
+          <Route path="/convite/:codigo" element={<Convite />} />
+          <Route path="/entrar-com-codigo" element={<EntrarComCodigo />} />
           <Route path="/perfil" element={<Perfil />} />
           <Route path="*" element={<Placeholder title="Página não encontrada" />} />
         </Route>

@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   `flex flex-1 flex-col items-center gap-0.5 py-2 text-xs font-medium ${
@@ -6,6 +6,8 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
   }`
 
 export function Layout() {
+  const { pathname } = useLocation()
+  const inGroup = pathname.startsWith('/caixinhas')
   return (
     <div className="mx-auto flex min-h-screen max-w-2xl flex-col">
       <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur">
@@ -18,7 +20,11 @@ export function Layout() {
       </main>
       <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex max-w-2xl">
-          <NavLink to="/" end className={navClass}>
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) => navClass({ isActive: isActive || inGroup })}
+          >
             <span aria-hidden className="text-lg">
               🏠
             </span>

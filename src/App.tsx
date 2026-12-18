@@ -7,6 +7,9 @@ import Cadastro from '@/pages/auth/Cadastro'
 import RecuperarSenha from '@/pages/auth/RecuperarSenha'
 import NovaSenha from '@/pages/auth/NovaSenha'
 import Perfil from '@/pages/Perfil'
+import MinhasCaixinhas from '@/pages/caixinhas/MinhasCaixinhas'
+import NovaCaixinha from '@/pages/caixinhas/NovaCaixinha'
+import DetalheCaixinha from '@/pages/caixinhas/DetalheCaixinha'
 
 export default function App() {
   return (
@@ -31,9 +34,9 @@ export default function App() {
       <Route path="/nova-senha" element={<NovaSenha />} />
       <Route element={<RequireAuth />}>
         <Route element={<Layout />}>
-          <Route index element={<Placeholder title="Minhas caixinhas" />} />
-          <Route path="/caixinhas/nova" element={<Placeholder title="Nova caixinha" />} />
-          <Route path="/caixinhas/:id" element={<Placeholder title="Caixinha" />} />
+          <Route index element={<MinhasCaixinhas />} />
+          <Route path="/caixinhas/nova" element={<NovaCaixinha />} />
+          <Route path="/caixinhas/:id" element={<DetalheCaixinha />} />
           <Route
             path="/caixinhas/:id/depositar"
             element={<Placeholder title="Registrar depósito" />}

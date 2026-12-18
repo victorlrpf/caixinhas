@@ -42,6 +42,19 @@ supabase/
   migrations/   SQL versionado
 ```
 
+## Testes
+
+```bash
+npm test               # roda todos os testes uma vez
+npm run test:watch     # roda de novo a cada mudança
+npm run test:coverage  # mostra quanto do código os testes cobrem
+```
+
+Os testes usam Vitest e Testing Library e nunca falam com o Supabase de verdade: o cliente é
+simulado em `src/test/supabaseMock.ts`. Cobrem os cálculos (saldo, quanto falta por mês,
+depósitos e retiradas juntos), as regras dos formulários, a formatação de reais e datas, as
+consultas à API e as telas principais. O GitHub Actions roda lint, testes e build a cada push.
+
 ## Publicação
 
 - Vercel: projeto `caixinhas`, ligado a este repositório, no ar em https://caixinhas-azure.vercel.app.

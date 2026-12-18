@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Archive, KeyRound, PiggyBank, Plus, TrendingUp } from 'lucide-react'
 import { GroupCard } from '@/components/GroupCard'
+import { PendingReminders } from '@/components/Reminders'
 import { EmptyState, ErrorBox, LinkButton, Skeleton } from '@/components/ui'
 import { useMyGroups } from '@/hooks/useGroups'
 import { useProfile } from '@/hooks/useProfile'
@@ -65,6 +66,8 @@ export default function MinhasCaixinhas() {
   return (
     <div>
       {header}
+
+      <PendingReminders />
 
       {active.length > 0 && (
         <div className="mb-5 rounded-2xl bg-zinc-900 p-5 text-white shadow-float">

@@ -13,6 +13,7 @@ export type GroupInput = {
   target_date: string | null
   icon: string
   color: string
+  reminder_day: number | null
 }
 
 export async function listMyGroups(): Promise<GroupWithProgress[]> {

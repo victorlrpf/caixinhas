@@ -24,6 +24,8 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true,
         runtimeCaching: [],
+        // notificações de lembrete (public/push-handler.js)
+        importScripts: ['push-handler.js'],
       },
     }),
   ],

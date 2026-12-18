@@ -90,6 +90,7 @@ export type Database = {
           id: string
           name: string
           owner_id: string
+          reminder_day: number | null
           target_date: string | null
           updated_at: string
         }
@@ -103,6 +104,7 @@ export type Database = {
           id?: string
           name: string
           owner_id: string
+          reminder_day?: number | null
           target_date?: string | null
           updated_at?: string
         }
@@ -116,6 +118,7 @@ export type Database = {
           id?: string
           name?: string
           owner_id?: string
+          reminder_day?: number | null
           target_date?: string | null
           updated_at?: string
         }
@@ -194,6 +197,42 @@ export type Database = {
           full_name?: string
           id?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          last_sent_at: string | null
+          p256dh: string
+          updated_at: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          last_sent_at?: string | null
+          p256dh: string
+          updated_at?: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          last_sent_at?: string | null
+          p256dh?: string
+          updated_at?: string
+          user_agent?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -277,6 +316,18 @@ export type Database = {
         }
         Relationships: []
       }
+      my_deposit_reminders: {
+        Row: {
+          deposited_this_month: boolean | null
+          due_on: string | null
+          goal_reached: boolean | null
+          group_id: string | null
+          group_name: string | null
+          month: string | null
+          reminder_day: number | null
+        }
+        Relationships: []
+      }
       member_totals: {
         Row: {
           avatar_url: string | null
@@ -296,6 +347,16 @@ export type Database = {
       }
     }
     Functions: {
+      push_public_key: { Args: never; Returns: string }
+      save_push_subscription: {
+        Args: {
+          p_auth: string
+          p_endpoint: string
+          p_p256dh: string
+          p_user_agent?: string | null
+        }
+        Returns: undefined
+      }
       create_invite: {
         Args: { p_group_id: string }
         Returns: {

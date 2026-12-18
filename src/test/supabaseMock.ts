@@ -34,11 +34,22 @@ export function createSupabaseMock() {
     return proxy
   }
 
+  const rpcResults = new Map<string, Result>()
   const client = {
     from: vi.fn((table: string) => {
       calls.push({ table, method: 'from', args: [table] })
       return query(table)
     }),
+    rpc: vi.fn(async (name: string, args?: unknown) => {
+      calls.push({ table: `rpc:${name}`, method: 'rpc', args: args === undefined ? [] : [args] })
+      return { data: null, error: null, ...rpcResults.get(`rpc:${name}`) }
+    }),
+    functions: {
+      invoke: vi.fn(async (name: string, options?: unknown) => {
+        calls.push({ table: `fn:${name}`, method: 'invoke', args: [options] })
+        return { data: null, error: null, ...rpcResults.get(`fn:${name}`) }
+      }),
+    },
   }
 
   return {
@@ -52,6 +63,14 @@ export function createSupabaseMock() {
     forTable(table: string, r: Result | ((calls: unknown[][]) => Result)) {
       byTable.set(table, r)
     },
+    /** Resultado de uma função do banco (rpc) */
+    forRpc(name: string, r: Result) {
+      rpcResults.set(`rpc:${name}`, r)
+    },
+    /** Resultado de uma Edge Function */
+    forFunction(name: string, r: Result) {
+      rpcResults.set(`fn:${name}`, r)
+    },
     setFallback(r: Result) {
       fallback = r
     },
@@ -59,6 +78,9 @@ export function createSupabaseMock() {
       calls.length = 0
       results.length = 0
       byTable.clear()
+      rpcResults.clear()
+      client.rpc.mockClear()
+      client.functions.invoke.mockClear()
       fallback = { data: [], error: null }
       client.from.mockClear()
     },

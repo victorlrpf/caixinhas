@@ -1,3 +1,4 @@
+import type { ReminderRow } from '@/lib/reminders'
 import type { DepositWithAuthor } from '@/lib/api/deposits'
 import type { GroupProgress, GroupWithProgress, MemberTotal } from '@/lib/api/groups'
 import type { WithdrawalWithAuthor } from '@/lib/api/withdrawals'
@@ -65,6 +66,7 @@ export function makeGroup(over: Partial<GroupWithProgress> = {}): GroupWithProgr
     icon: 'plane',
     goal_cents: 100000,
     target_date: null,
+    reminder_day: null,
     owner_id: 'u1',
     archived_at: null,
     created_at: '2026-12-01T12:00:00Z',
@@ -88,6 +90,19 @@ export function makeMemberTotal(over: Partial<MemberTotal> = {}): MemberTotal {
     deposits_count: 1,
     withdrawals_count: 0,
     share_percent: 60,
+    ...over,
+  }
+}
+
+export function makeReminder(over: Partial<ReminderRow> = {}): ReminderRow {
+  return {
+    group_id: 'g1',
+    group_name: 'Viagem para a praia',
+    reminder_day: 10,
+    month: '2026-12-01',
+    due_on: '2026-12-10',
+    deposited_this_month: false,
+    goal_reached: false,
     ...over,
   }
 }

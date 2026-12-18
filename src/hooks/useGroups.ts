@@ -53,6 +53,7 @@ export function useUpdateGroup(id: string) {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['groups'] })
       qc.invalidateQueries({ queryKey: ['group', id] })
+      qc.invalidateQueries({ queryKey: ['reminders'] })
     },
   })
 }

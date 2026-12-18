@@ -15,6 +15,7 @@ import {
   SectionTitle,
 } from '@/components/ui'
 import { InstallBanner } from '@/components/InstallBanner'
+import { NotificationsCard } from '@/components/NotificationsCard'
 import { useAuth } from '@/hooks/useAuth'
 import { useProfile, useUpdateProfile } from '@/hooks/useProfile'
 import { signOut, updatePassword } from '@/lib/api/auth'
@@ -155,6 +156,8 @@ export default function Perfil() {
           </Button>
         </form>
       </Card>
+
+      <NotificationsCard />
 
       <InstallBanner variant="card" />
 

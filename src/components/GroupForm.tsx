@@ -1,11 +1,12 @@
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Button, ErrorBox, Field, Input, TextArea } from './ui'
+import { Button, ErrorBox, Field, Input, Select, TextArea } from './ui'
 import { Check } from 'lucide-react'
 import { GROUP_COLORS, GROUP_ICONS, GROUP_ICON_KEYS, colorClasses } from '@/lib/colors'
 import { maskBRL, parseBRLToCents, todayInBrasilia } from '@/lib/format'
 import type { GroupInput } from '@/lib/api/groups'
+import { REMINDER_DAYS } from '@/lib/reminders'
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Dê um nome para a caixinha.').max(60, 'Até 60 caracteres.'),
@@ -16,6 +17,7 @@ const schema = z.object({
     .refine((v) => !v || v >= todayInBrasilia(), 'A data-alvo precisa ser hoje ou depois.'),
   icon: z.enum(GROUP_ICON_KEYS as [string, ...string[]]),
   color: z.enum(GROUP_COLORS),
+  reminder_day: z.string(),
 })
 type Form = z.infer<typeof schema>
 
@@ -39,6 +41,7 @@ export function GroupForm({
       target_date: initial?.target_date ?? '',
       icon: initial?.icon && initial.icon in GROUP_ICONS ? initial.icon : 'piggy-bank',
       color: (initial?.color as Form['color']) ?? 'emerald',
+      reminder_day: initial?.reminder_day ? String(initial.reminder_day) : '',
     },
   })
   const selectedIcon = watch('icon')
@@ -56,6 +59,7 @@ export function GroupForm({
           target_date: v.target_date || null,
           icon: v.icon,
           color: v.color,
+          reminder_day: v.reminder_day ? Number(v.reminder_day) : null,
         }),
       )}
     >
@@ -91,6 +95,20 @@ export function GroupForm({
         error={formState.errors.target_date?.message}
       >
         <Input id="target_date" type="date" min={todayInBrasilia()} {...register('target_date')} />
+      </Field>
+      <Field
+        label="Lembrete de depósito"
+        htmlFor="reminder_day"
+        hint="A partir desse dia, quem ainda não depositou no mês recebe um aviso. Em meses mais curtos vale o último dia."
+      >
+        <Select id="reminder_day" {...register('reminder_day')}>
+          <option value="">Sem lembrete</option>
+          {REMINDER_DAYS.map((d) => (
+            <option key={d} value={String(d)}>
+              Todo dia {d}
+            </option>
+          ))}
+        </Select>
       </Field>
       <Field
         label="Descrição (opcional)"

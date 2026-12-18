@@ -13,6 +13,7 @@ import {
 import { ProgressBar, ProgressRing } from '@/components/ProgressBar'
 import { MovementRow } from '@/components/MovementRow'
 import { EvolutionCard } from '@/components/EvolutionCard'
+import { GroupReminder } from '@/components/Reminders'
 import {
   Avatar,
   Card,
@@ -154,6 +155,8 @@ export default function DetalheCaixinha() {
       </div>
 
       {g.description && <p className="px-1 text-sm text-zinc-600">{g.description}</p>}
+
+      <GroupReminder groupId={g.id} reminderDay={g.reminder_day} archived={archived} />
 
       {!archived && (
         <div className="grid grid-cols-[1fr_auto] gap-2 sm:grid-cols-2">

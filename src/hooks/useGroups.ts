@@ -55,7 +55,7 @@ export function useDeleteGroup() {
   })
 }
 
-/** Invalida tudo que depende dos depósitos de uma caixinha */
+/** Invalida tudo que depende dos depósitos e retiradas de uma caixinha */
 export function useInvalidateGroupData() {
   const qc = useQueryClient()
   return (groupId: string) => {
@@ -63,5 +63,6 @@ export function useInvalidateGroupData() {
     qc.invalidateQueries({ queryKey: ['group', groupId] })
     qc.invalidateQueries({ queryKey: ['members'] })
     qc.invalidateQueries({ queryKey: ['deposits', groupId] })
+    qc.invalidateQueries({ queryKey: ['withdrawals', groupId] })
   }
 }

@@ -2,6 +2,8 @@
 
 App web para guardar dinheiro em grupo: cada caixinha tem uma meta em reais, cada pessoa registra
 os depósitos que fez (valor, banco e dia) e todo mundo acompanha quanto já foi guardado e quanto falta.
+Retiradas também são registradas (valor, banco, dia e motivo opcional) e descontam na hora do total e
+do saldo da pessoa; cada um só tira até o próprio saldo.
 O app não movimenta dinheiro, só registra e mostra.
 
 ## Stack

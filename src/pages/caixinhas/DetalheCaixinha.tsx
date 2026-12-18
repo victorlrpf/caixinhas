@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import {
   Archive,
   CalendarDays,
+  ArrowUpRight,
   History,
   Plus,
   ReceiptText,
@@ -10,7 +11,7 @@ import {
   Users,
 } from 'lucide-react'
 import { ProgressBar, ProgressRing } from '@/components/ProgressBar'
-import { DepositRow } from '@/components/DepositRow'
+import { MovementRow } from '@/components/MovementRow'
 import {
   Avatar,
   Card,
@@ -26,7 +27,7 @@ import {
 } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 import { useGroup, useMemberTotals } from '@/hooks/useGroups'
-import { useDeposits } from '@/hooks/useDeposits'
+import { useMovements } from '@/hooks/useMovements'
 import { colorOf, iconOf } from '@/lib/colors'
 import { formatCents, formatDay } from '@/lib/format'
 import { monthlyPace } from '@/lib/progress'
@@ -36,7 +37,7 @@ export default function DetalheCaixinha() {
   const { user } = useAuth()
   const group = useGroup(id)
   const totals = useMemberTotals(id)
-  const recent = useDeposits(id, {}, 5)
+  const recent = useMovements(id, {}, 5)
 
   if (group.isLoading) {
     return (
@@ -81,7 +82,8 @@ export default function DetalheCaixinha() {
 
       {archived && (
         <Notice tone="warning" icon={Archive}>
-          Esta caixinha está arquivada: dá para ver tudo, mas não aceita depósitos novos.
+          Esta caixinha está arquivada: dá para ver tudo, mas não aceita depósitos nem retiradas
+          novos.
         </Notice>
       )}
 
@@ -101,6 +103,12 @@ export default function DetalheCaixinha() {
               {formatCents(p?.total_cents)}
             </p>
             <p className="num mt-0.5 text-sm text-white/75">meta de {formatCents(g.goal_cents)}</p>
+            {(p?.withdrawn_cents ?? 0) > 0 && (
+              <p className="num mt-0.5 text-xs text-white/70">
+                {formatCents(p?.deposited_cents)} guardado · {formatCents(p?.withdrawn_cents)}{' '}
+                retirado
+              </p>
+            )}
             {percent >= 100 && (
               <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-1 text-xs font-medium">
                 <Target className="h-3.5 w-3.5" /> Meta batida
@@ -147,14 +155,26 @@ export default function DetalheCaixinha() {
       {g.description && <p className="px-1 text-sm text-zinc-600">{g.description}</p>}
 
       {!archived && (
-        <LinkButton to={`/caixinhas/${g.id}/depositar`} icon={Plus} size="lg" full>
-          Registrar depósito
-        </LinkButton>
+        <div className="grid grid-cols-[1fr_auto] gap-2 sm:grid-cols-2">
+          <LinkButton to={`/caixinhas/${g.id}/depositar`} icon={Plus} size="lg" full>
+            Registrar depósito
+          </LinkButton>
+          <LinkButton
+            to={`/caixinhas/${g.id}/retirar`}
+            icon={ArrowUpRight}
+            variant="secondary"
+            size="lg"
+            full
+          >
+            <span className="hidden sm:inline">Registrar retirada</span>
+            <span className="sm:hidden">Retirar</span>
+          </LinkButton>
+        </div>
       )}
 
       <Card>
         <SectionTitle
-          title="Quanto cada um guardou"
+          title="Saldo de cada um"
           action={
             <Link
               to={`/caixinhas/${g.id}/membros`}
@@ -182,6 +202,12 @@ export default function DetalheCaixinha() {
                     </span>
                     <span className="num text-sm font-semibold">{formatCents(m.total_cents)}</span>
                   </div>
+                  {(m.withdrawn_cents ?? 0) > 0 && (
+                    <p className="num text-xs text-zinc-500">
+                      guardou {formatCents(m.deposited_cents)} · tirou{' '}
+                      <span className="text-rose-600">{formatCents(m.withdrawn_cents)}</span>
+                    </p>
+                  )}
                   <div className="mt-1.5 flex items-center gap-2">
                     <ProgressBar
                       percent={Number(m.share_percent ?? 0)}
@@ -201,7 +227,7 @@ export default function DetalheCaixinha() {
 
       <Card>
         <SectionTitle
-          title="Últimos depósitos"
+          title="Últimas movimentações"
           action={
             <span className="flex items-center gap-1.5">
               <History className="h-4 w-4 text-emerald-700" />
@@ -214,13 +240,13 @@ export default function DetalheCaixinha() {
         {recent.data?.length === 0 && (
           <EmptyState
             icon={ReceiptText}
-            title="Nenhum depósito ainda"
+            title="Nenhuma movimentação ainda"
             text="Registre o primeiro para começar."
           />
         )}
         <div className="divide-y divide-zinc-100">
-          {recent.data?.map((d) => (
-            <DepositRow key={d.id} deposit={d} groupId={g.id} />
+          {recent.data?.map((m) => (
+            <MovementRow key={`${m.kind}-${m.id}`} movement={m} groupId={g.id} />
           ))}
         </div>
       </Card>

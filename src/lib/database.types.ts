@@ -197,10 +197,62 @@ export type Database = {
         }
         Relationships: []
       }
+      withdrawals: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          group_id: string
+          id: string
+          institution: string
+          reason: string | null
+          updated_at: string
+          user_id: string
+          withdrawn_on: string
+        }
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          group_id: string
+          id?: string
+          institution: string
+          reason?: string | null
+          updated_at?: string
+          user_id: string
+          withdrawn_on: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          group_id?: string
+          id?: string
+          institution?: string
+          reason?: string | null
+          updated_at?: string
+          user_id?: string
+          withdrawn_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'withdrawals_group_id_fkey'
+            columns: ['group_id']
+            isOneToOne: false
+            referencedRelation: 'groups'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'withdrawals_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: {
       group_progress: {
         Row: {
+          deposited_cents: number | null
           deposits_count: number | null
           goal_cents: number | null
           group_id: string | null
@@ -210,12 +262,16 @@ export type Database = {
           percent: number | null
           remaining_cents: number | null
           total_cents: number | null
+          last_withdrawal_on: string | null
+          withdrawals_count: number | null
+          withdrawn_cents: number | null
         }
         Relationships: []
       }
       member_totals: {
         Row: {
           avatar_url: string | null
+          deposited_cents: number | null
           deposits_count: number | null
           full_name: string | null
           group_id: string | null
@@ -224,6 +280,8 @@ export type Database = {
           share_percent: number | null
           total_cents: number | null
           user_id: string | null
+          withdrawals_count: number | null
+          withdrawn_cents: number | null
         }
         Relationships: []
       }

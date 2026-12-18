@@ -12,6 +12,8 @@ import DetalheCaixinha from '@/pages/caixinhas/DetalheCaixinha'
 import RegistrarDeposito from '@/pages/depositos/RegistrarDeposito'
 import Historico from '@/pages/depositos/Historico'
 import DetalheDeposito from '@/pages/depositos/DetalheDeposito'
+import RegistrarRetirada from '@/pages/retiradas/RegistrarRetirada'
+import DetalheRetirada from '@/pages/retiradas/DetalheRetirada'
 import Membros from '@/pages/membros/Membros'
 import Convite from '@/pages/membros/Convite'
 import EntrarComCodigo from '@/pages/membros/EntrarComCodigo'
@@ -47,6 +49,8 @@ export default function App() {
           <Route path="/caixinhas/:id/depositar" element={<RegistrarDeposito />} />
           <Route path="/caixinhas/:id/depositos" element={<Historico />} />
           <Route path="/caixinhas/:id/depositos/:depositoId" element={<DetalheDeposito />} />
+          <Route path="/caixinhas/:id/retirar" element={<RegistrarRetirada />} />
+          <Route path="/caixinhas/:id/retiradas/:retiradaId" element={<DetalheRetirada />} />
           <Route path="/caixinhas/:id/membros" element={<Membros />} />
           <Route path="/caixinhas/:id/configuracoes" element={<Configuracoes />} />
           <Route path="/convite/:codigo" element={<Convite />} />

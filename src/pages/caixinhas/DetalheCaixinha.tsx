@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { ProgressBar, ProgressRing } from '@/components/ProgressBar'
 import { MovementRow } from '@/components/MovementRow'
+import { EvolutionCard } from '@/components/EvolutionCard'
 import {
   Avatar,
   Card,
@@ -171,6 +172,8 @@ export default function DetalheCaixinha() {
           </LinkButton>
         </div>
       )}
+
+      <EvolutionCard groupId={g.id} goalCents={g.goal_cents} targetDate={g.target_date} color={c} />
 
       <Card>
         <SectionTitle

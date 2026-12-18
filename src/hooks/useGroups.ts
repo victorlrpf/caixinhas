@@ -4,6 +4,7 @@ import {
   deleteGroup,
   getGroup,
   listMemberTotals,
+  listMonthlyTotals,
   listMyGroups,
   updateGroup,
   type GroupInput,
@@ -22,6 +23,15 @@ export function useMemberTotals(groupId: string | undefined) {
   return useQuery({
     queryKey: ['members', 'totals', groupId],
     queryFn: () => listMemberTotals(groupId!),
+    enabled: !!groupId,
+  })
+}
+
+/** Totais por mês, para o gráfico de evolução */
+export function useMonthlyTotals(groupId: string | undefined) {
+  return useQuery({
+    queryKey: ['monthly', groupId],
+    queryFn: () => listMonthlyTotals(groupId!),
     enabled: !!groupId,
   })
 }
@@ -64,5 +74,7 @@ export function useInvalidateGroupData() {
     qc.invalidateQueries({ queryKey: ['members'] })
     qc.invalidateQueries({ queryKey: ['deposits', groupId] })
     qc.invalidateQueries({ queryKey: ['withdrawals', groupId] })
+    qc.invalidateQueries({ queryKey: ['monthly', groupId] })
+    qc.invalidateQueries({ queryKey: ['reminders'] })
   }
 }

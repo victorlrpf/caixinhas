@@ -250,6 +250,15 @@ export type Database = {
       }
     }
     Views: {
+      group_monthly_totals: {
+        Row: {
+          deposited_cents: number | null
+          group_id: string | null
+          month: string | null
+          withdrawn_cents: number | null
+        }
+        Relationships: []
+      }
       group_progress: {
         Row: {
           deposited_cents: number | null

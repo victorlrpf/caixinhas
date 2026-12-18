@@ -70,3 +70,16 @@ export async function listMemberTotals(groupId: string): Promise<MemberTotal[]> 
   if (error) throw error
   return data
 }
+
+export type MonthlyTotal = Tables<'group_monthly_totals'>
+
+/** Quanto entrou e saiu da caixinha em cada mês (para o gráfico de evolução) */
+export async function listMonthlyTotals(groupId: string): Promise<MonthlyTotal[]> {
+  const { data, error } = await supabase
+    .from('group_monthly_totals')
+    .select('*')
+    .eq('group_id', groupId)
+    .order('month', { ascending: true })
+  if (error) throw error
+  return data
+}

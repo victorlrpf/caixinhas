@@ -26,7 +26,7 @@ export const GROUP_COLORS = [
 ] as const
 export type GroupColor = (typeof GROUP_COLORS)[number]
 
-type ColorSet = {
+export type ColorSet = {
   label: string
   swatch: string
   soft: string
@@ -35,6 +35,8 @@ type ColorSet = {
   ring: string
   gradient: string
   stroke: string
+  /** preenchimento da área do gráfico de evolução */
+  fill: string
 }
 
 /** Classes completas escritas por extenso para o Tailwind encontrar. */
@@ -48,6 +50,7 @@ export const colorClasses: Record<GroupColor, ColorSet> = {
     ring: 'ring-emerald-500',
     gradient: 'from-emerald-500 to-teal-700',
     stroke: 'stroke-emerald-500',
+    fill: 'fill-emerald-500',
   },
   sky: {
     label: 'Azul',
@@ -58,6 +61,7 @@ export const colorClasses: Record<GroupColor, ColorSet> = {
     ring: 'ring-sky-500',
     gradient: 'from-sky-500 to-blue-700',
     stroke: 'stroke-sky-500',
+    fill: 'fill-sky-500',
   },
   violet: {
     label: 'Roxo',
@@ -68,6 +72,7 @@ export const colorClasses: Record<GroupColor, ColorSet> = {
     ring: 'ring-violet-500',
     gradient: 'from-violet-500 to-purple-800',
     stroke: 'stroke-violet-500',
+    fill: 'fill-violet-500',
   },
   rose: {
     label: 'Rosa',
@@ -78,6 +83,7 @@ export const colorClasses: Record<GroupColor, ColorSet> = {
     ring: 'ring-rose-500',
     gradient: 'from-rose-500 to-pink-700',
     stroke: 'stroke-rose-500',
+    fill: 'fill-rose-500',
   },
   amber: {
     label: 'Laranja',
@@ -88,6 +94,7 @@ export const colorClasses: Record<GroupColor, ColorSet> = {
     ring: 'ring-amber-500',
     gradient: 'from-amber-500 to-orange-700',
     stroke: 'stroke-amber-500',
+    fill: 'fill-amber-500',
   },
   teal: {
     label: 'Turquesa',
@@ -98,6 +105,7 @@ export const colorClasses: Record<GroupColor, ColorSet> = {
     ring: 'ring-teal-500',
     gradient: 'from-teal-500 to-cyan-800',
     stroke: 'stroke-teal-500',
+    fill: 'fill-teal-500',
   },
   indigo: {
     label: 'Anil',
@@ -108,6 +116,7 @@ export const colorClasses: Record<GroupColor, ColorSet> = {
     ring: 'ring-indigo-500',
     gradient: 'from-indigo-500 to-indigo-800',
     stroke: 'stroke-indigo-500',
+    fill: 'fill-indigo-500',
   },
   slate: {
     label: 'Grafite',
@@ -118,6 +127,7 @@ export const colorClasses: Record<GroupColor, ColorSet> = {
     ring: 'ring-zinc-700',
     gradient: 'from-zinc-700 to-zinc-950',
     stroke: 'stroke-zinc-700',
+    fill: 'fill-zinc-700',
   },
 }
 
